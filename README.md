@@ -6,6 +6,8 @@ A framework for keeping work organized with a small team of Grok Bot bots, with 
 
 It works for any project, and you can keep adding projects that reuse your preferences.
 
+During setup, your bot suggests an optional **Keeper** bot that saves your projects' changes, checks for private information before sending them out, and keeps an eye on updates and backups. The setup bot offers to create Keeper during the first setup, and can instead give you the [Keeper template](core/templates/KEEPER_BOT.md) filled in to paste yourself. See [Suggested: a Keeper bot](SETUP.md#suggested-a-keeper-bot).
+
 It covers two kinds of work, and you can use either or both:
 
 - **Software projects:** a team of bots (Design, Build, Git Bridge, Orchestrator, Intake) that design, build, review, and land changes. **Forgejo** is the canonical repository, with an optional **one-way GitHub mirror** for publishing or hosted deploys.
@@ -44,6 +46,7 @@ Did a tweak work well for you? Found a problem or have a question? Anyone can su
 | `core/LAYERS.md` | How rules apply in layers, from the framework down to a single instruction. |
 | `core/templates/PERSON_RULES.md.template` | Optional file for one person's own rules, including their technical comfort. |
 | `core/templates/TEAM_RULES.md.template` | Optional file for a team's own rules. |
+| `core/templates/KEEPER_BOT.md` | Template for creating the optional Keeper bot. |
 | `core/templates/OVERRIDES.md.template` | The small overrides file each project keeps for its own tweaks. |
 | `profiles/software-project/` | The software team framework: roles, workflow rules, scaffold skill, and templates. |
 | `profiles/document-records/` | The file-history guide, plus templates for the folder layout, change log, bot rules, and README. |

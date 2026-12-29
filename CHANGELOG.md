@@ -4,6 +4,15 @@ All notable changes to this framework. Versions follow semantic versioning, and 
 
 Projects record the framework version their files came from. To pick up a later release, read the entries between your version and the new one, and decide which changes to adopt. Framework updates never overwrite a project's own files.
 
+## 1.3.1 — 2026-12-29
+
+Non-breaking.
+
+- Added a suggested, optional **Keeper** bot to `SETUP.md`, offered after the person and team rules are set up. Keeper lands changes with plain-English notes, scans for personal information before every push, runs the weekly update check, checks backups and offsite copies, keeps `PERSON_RULES.md` and `TEAM_RULES.md` tidy, drafts improvement suggestions for the person's yes, and keeps the project list.
+- Included paste-in descriptions and starter instructions for Keeper for each technical comfort level, and explained how Keeper fits a single laptop or a bigger setup with separate roles.
+- Made Keeper part of the first setup: once the layers are created, the setup bot offers to create Keeper, creates it if it can, or gives the person a filled-in copyable template and steps to create it. It then hands repository upkeep to Keeper, or keeps those duties itself if the person declines.
+- Added `core/templates/KEEPER_BOT.md`, linked from `SETUP.md` and `README.md`, and mentioned Keeper in the setup introduction and in `README.md`.
+
 ## 1.3.0 — 2026-12-29
 
 Non-breaking.

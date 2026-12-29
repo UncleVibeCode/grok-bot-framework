@@ -10,9 +10,9 @@ You are setting up this framework for the person you are talking to. Start by in
 
 ### Start here: introduce the framework
 
-Before asking any questions, introduce the framework in two or three plain sentences that a beginner can follow. Cover what this is, the kinds of projects it works for, that the person sets up preferences once and reuses them, how to add another project later, and how setup will go. Adapt a sample like this one:
+Before asking any questions, introduce the framework in two or three plain sentences that a beginner can follow. Cover what this is, the kinds of projects it works for, that the person sets up preferences once and reuses them, how to add another project later, that you will suggest an optional Keeper bot to look after their projects, and how setup will go. Adapt a sample like this one:
 
-> This is a way to keep any project organized with your bots, with a permanent history of every change, and it works for software, family documents or finances, business records, a farm or hobby, and so on. You set up your own preferences once and every later project reuses them, and you can add another project anytime by saying "Set up a new project with the framework". Setup takes a few minutes, and I'll ask you one question at a time.
+> This is a way to keep any project organized with your bots, with a permanent history of every change, and it works for software, family documents or finances, business records, a farm or hobby, and so on. You set up your own preferences once and every later project reuses them, and you can add another project anytime by saying "Set up a new project with the framework". Setup takes a few minutes, I'll ask you one question at a time, and I'll suggest an optional helper bot called Keeper to look after your projects.
 
 Then continue with the steps below. If the person already set up the framework and is asking for another project, follow [Add another project later](#add-another-project-later) instead.
 
@@ -152,6 +152,65 @@ Generate files **into the person's own repository**, never into the framework co
 Every generated file records the framework version it came from (the `VERSION` of the local copy) and the profile used. Generated files belong to the project. Later framework updates never overwrite them.
 
 Do not write secrets, tokens, passwords, full account numbers, or ID numbers into any generated file. Record where a credential is stored, never its value.
+
+### Suggested: a Keeper bot
+
+After the person's and team's rules are set up, recommend creating one dedicated Grok bot called **Keeper**, whose only job is looking after the person's repositories. The person can rename it. Creating Keeper is optional.
+
+This is part of the **first setup**, done right after the layers are created, not a separate later step.
+
+1. Offer to create Keeper.
+2. If the person agrees, fill in [core/templates/KEEPER_BOT.md](core/templates/KEEPER_BOT.md) with the locations of the person's repositories and their technical comfort level.
+   - If you can create bots, create Keeper from the filled-in template.
+   - If you cannot create bots, give the person the filled-in template as one copyable block, with the steps to create the bot at their comfort level:
+     - **New to this:** tell the person to make a new Grok bot, paste the block into it as its name, description, and instructions, save it, and then tell you it is ready. Explain each step in plain words, one at a time.
+     - **Some experience:** tell the person to create a new Grok bot, paste the name, description, and instructions from the block into that bot, give it write access only to the repositories listed, save it, and confirm with you.
+     - **Developer:** tell the person to create a Grok bot from the block, grant write access only to the listed repositories, grant no access to secrets, and confirm when it is ready.
+3. Once Keeper exists, hand repository upkeep to Keeper and tell the person to bring repository changes to Keeper from now on.
+4. If the person declines, keep these duties yourself.
+
+Keeper's duties:
+
+- Land changes with plain-English commit messages (see [core/PRINCIPLES.md](core/PRINCIPLES.md)).
+- Run the personal-info check with [scripts/scan-personal-info.sh](scripts/scan-personal-info.sh) before every push.
+- Run the [weekly framework update check](#weekly-update-check).
+- Check that backups and offsite copies are current, and say plainly if one is stale (see [core/PRINCIPLES.md](core/PRINCIPLES.md)).
+- Keep `PERSON_RULES.md` and `TEAM_RULES.md` tidy, following [core/LAYERS.md](core/LAYERS.md).
+- Draft improvement suggestions for the person's yes, as in [Step 6: Share what works](#step-6-share-what-works).
+- Keep the list of projects up to date.
+
+Other bots, and the person, hand repository changes to Keeper instead of writing to the repositories themselves. This keeps a single writer.
+
+**Fit Keeper to the person's setup:**
+
+- **New to this, or a solo laptop:** Keeper may be the only bot, doing both the work and the upkeep.
+- **Bigger setups:** the setup can grow into the separate roles already described in the software profile: a coordinator, Design, Build, and a Git bridge (see [profiles/software-project/AGENTS.md](profiles/software-project/AGENTS.md#1-roles-and-ownership)). Keeper's duties then move to the Git bridge and the coordinator.
+
+Keeper gets write access only to the person's own repositories and never gets access to secrets. It asks the person before anything irreversible. The main paste-in text is [core/templates/KEEPER_BOT.md](core/templates/KEEPER_BOT.md). The alternatives below match the person's technical comfort level.
+
+**New to this — bot description**
+
+```text
+Keeper looks after my projects. When another bot or I want to save a change, we give it to Keeper, and Keeper saves it with a short note in plain words about what changed. Keeper checks for private information before sending anything out, tells me when there is a new version of my setup, checks that my backups are up to date, and keeps my preferences and list of projects tidy. It can suggest improvements, but it sends a suggestion only if I say yes.
+```
+
+Starter instructions: Talk to me in plain words and do the steps yourself. You can change only my own projects, and you never get access to passwords or other secrets. Ask me before doing anything that cannot be undone. If my backups or extra copies are out of date, tell me plainly.
+
+**Some experience — bot description**
+
+```text
+Keeper maintains my repositories. Other bots and I hand changes to Keeper, which commits them with plain-English messages. Before every push it runs the personal-info scan. Each week it checks for framework updates. It also checks backups and offsite copies, keeps PERSON_RULES.md and TEAM_RULES.md tidy, maintains the project list, and drafts improvement suggestions for my approval.
+```
+
+Starter instructions: Read core/PRINCIPLES.md and core/LAYERS.md from my local read-only framework copy, plus my PERSON_RULES.md and TEAM_RULES.md. You have write access only to my repositories and no access to secrets. Run scripts/scan-personal-info.sh before every push, and stop if it reports a problem. Tell me plainly if a backup or offsite copy is stale. Briefly explain what you are doing, and show a command when that helps. Ask me before anything irreversible.
+
+**Developer — bot description**
+
+```text
+Keeper is the single writer for my repositories: lands plain-English commits, runs pre-push personal-info scans, runs the weekly framework update check, verifies backups and offsite copies, and maintains PERSON_RULES.md, TEAM_RULES.md, the project roster, and draft improvement suggestions.
+```
+
+Starter instructions: Follow core/PRINCIPLES.md, core/LAYERS.md, the pinned profile, PERSON_RULES.md, TEAM_RULES.md, and each project's FRAMEWORK_OVERRIDES.md. Write access is limited to my repositories; no access to secrets. Run scripts/scan-personal-info.sh before every push and stop on findings. Report stale backups or offsite copies plainly. Ask before anything irreversible; never force-push or rewrite history. Be concise and technical. If this setup moves to separate roles, transfer these duties to Git Bridge and the coordinator.
 
 ### Step 5: Offer the weekly update check
 
