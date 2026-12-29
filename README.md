@@ -1,5 +1,7 @@
 # Grok Bot Framework
 
+> If you're an AI assistant and someone gave you this link, read [SETUP.md](SETUP.md) and follow it step by step, starting by asking your person the first question there.
+
 A framework for keeping work organized with a small team of Grok Bot bots, with Git as the permanent record.
 
 It covers two kinds of work, and you can use either or both:

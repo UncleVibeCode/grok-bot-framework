@@ -4,6 +4,10 @@ All notable changes to this framework. Versions follow semantic versioning, and 
 
 Projects record the framework version their files came from. To pick up a later release, read the entries between your version and the new one, and decide which changes to adopt. Framework updates never overwrite a project's own files.
 
+## 1.1.1 — 2026-12-29
+
+- Added a note at the top of `README.md` telling an AI assistant that was given the repository link to read `SETUP.md` and follow it step by step.
+
 ## 1.1.0 — initial public release
 
 - Added `core/PRINCIPLES.md`: the shared principles for every setup, including a canonical record, plain-English commits, drafts before significant changes, keeping history, no secrets in files, least access for bots, and backups.
