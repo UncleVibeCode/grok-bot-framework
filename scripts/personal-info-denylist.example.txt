@@ -1,0 +1,20 @@
+# Example personal-info denylist for scripts/scan-personal-info.sh
+# These are generic placeholders, not a real person's private details.
+#
+# To make your own list:
+#   1. Copy this file to scripts/personal-info-denylist.local.txt.
+#   2. Replace the examples with your own names, domains, machine names,
+#      family names, and other private identifiers.
+#   3. Keep your local list private. It is gitignored; never commit it.
+#
+# Alternatively, set PERSONAL_INFO_DENYLIST to the path of a private list
+# stored outside this repository.
+#
+# One extended regular expression per line, matched case-insensitively.
+# Lines starting with # and blank lines are ignored.
+
+yourname
+yourdomain\.com
+your-machine-name
+family-member-name
+your-farm-name

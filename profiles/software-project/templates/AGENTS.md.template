@@ -1,0 +1,68 @@
+# AGENTS.md — [Project Name]
+
+**Framework version:** [framework version, from the framework's VERSION file] · **Profile:** software-project · This file belongs to this project. Later framework updates are reviewed through the framework CHANGELOG and never overwrite it. Project tweaks go in `FRAMEWORK_OVERRIDES.md`.
+
+This file adapts the shared Project Framework for this specific project.  
+Shared process rules (roles, ownership, handoff, delivery gates, session protocol) come from the framework repository. Team values (bot names, writer machine, clone root, forge, publish-mirror identity) come from the team repo named below. Domain content lives here.
+
+**Living status document:** `PROJECT_STATUS.md` (read this first at the start of every conversation or Build session).
+
+---
+
+## Project-specific context
+
+**What this project is**  
+[1–3 sentences]
+
+**Hard constraints / priorities**  
+- …
+- …
+
+**Team**  
+- Team repo: [shared team repo URL | `team/TEAM.md` in this repo]
+- Design bot: [name]
+- Build bot: [name]
+- Git Bridge: [Git Bridge bot name from the team file]
+- Orchestrator: [Orchestrator bot name from the team file]
+- Process owner: [process owner bot name from the team file]
+
+The shared bot names above are copied from the team repo. If they ever differ, the team repo wins; fix this file.
+
+**Git setup**  
+- Canonical remote: [canonical forge URL, never with credentials]
+- Publish mirror: [none | mirror URL, one-way from the canonical forge]
+- Pull requests on the canonical forge: [yes (default) | no (legacy override)]
+- Writer machine: [writer machine from the team file]
+- Clone path: [clone root from the team file]/[repo]
+
+**Key working notes**  
+- …
+- …
+
+---
+
+## Framework process rules (do not remove)
+
+The following process rules apply unless this project explicitly overrides them.
+
+### Roles and ownership
+- **Design bot** owns design, prioritization, living status, and session briefs/specs. It does not write application code.
+- **Build bot** owns concrete implementation (files, commands, configs) and does not invent design decisions.
+- **Git Bridge** lands doc-only changes it is handed, manages and merges pull requests on the canonical forge, and for projects with a publish mirror publishes a one-way update after `main` updates. It does not invent design, never force-pushes, and does not push while Build is editing the same repo.
+- **Orchestrator** sequences work and decides timing questions, and presents software-team checkpoints to the owner. It escalates to the process owner when stuck or when the work is outside this software team.
+- **The canonical forge** is the durable handoff medium. Bots also message each other so the owner is not the messenger.
+
+### Session start
+1. Read the latest `PROJECT_STATUS.md`.
+2. Read this `AGENTS.md`, and the team repo when the question is “who does this.”
+3. Surface relevant open items.
+4. Confirm the session goal before making changes.
+
+### Handoff
+Design decisions and requirements are written into `PROJECT_STATUS.md` and/or a session brief or spec as soon as the owner confirms them, then committed through Git Bridge. Design asks before filing only when a note may not be a decision or another chat may overlap. Design does not present an increment as ready, and Orchestrator does not start a build, until the ready-for-build gate in the framework `AGENTS.md` is passed: every in-scope decision Build would otherwise invent is locked or explicitly deferred with a remainder that can still ship, and Design has walked the pinned contracts and library surfaces so the spec does not contradict what Build will import. Writing “do not invent X” does not pass the gate if X is still in scope. Design then messages Build with a focused prompt. After implementation, Build notifies Git Bridge and Orchestrator. Factual close-out after a ship is Build/Git Bridge work.
+
+### Delivery gate
+Update living status and open items. Do not present implementation work as ready while in-scope inventable decisions remain open. Do not leave unspecified design questions silent. Prefer scoped changes.
+
+### Continuous improvement
+Reusable process improvements are elevated to the framework repository right away (message the process owner). Roster changes go in the team repo named above. Project-specific lessons stay here. Do not copy shared process into this file so framework updates apply without a fan-out edit.

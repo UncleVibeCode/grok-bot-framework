@@ -1,0 +1,60 @@
+name: Problem or bug
+description: Report something that is broken, confusing, or incorrect.
+title: '[Problem]: '
+labels:
+- bug
+body:
+- type: markdown
+  attributes:
+    value: This issue will be public. Remove all private details before submitting. For a security problem,
+      do not open an issue; use [private vulnerability reporting](https://github.com/UncleVibeCode/grok-bot-framework/security/advisories/new).
+      See [CONTRIBUTING.md](https://github.com/UncleVibeCode/grok-bot-framework/blob/main/CONTRIBUTING.md).
+- type: textarea
+  id: problem
+  attributes:
+    label: What happened?
+    description: Describe one problem.
+  validations:
+    required: true
+- type: textarea
+  id: expected
+  attributes:
+    label: What did you expect to happen?
+    description: Describe the expected behavior.
+  validations:
+    required: true
+- type: textarea
+  id: steps
+  attributes:
+    label: How can we reproduce it?
+    description: List the steps you took, with private details removed.
+  validations:
+    required: false
+- type: dropdown
+  id: profile
+  attributes:
+    label: Which profile does this touch?
+    options:
+    - Core (all setups)
+    - software-project
+    - document-records
+    - Both profiles
+    - Setup
+    - Not sure
+  validations:
+    required: true
+- type: input
+  id: version
+  attributes:
+    label: Framework version
+    description: The version recorded in your local copy, if you know it.
+    placeholder: 'For example: 1.1.0'
+  validations:
+    required: false
+- type: checkboxes
+  id: privacy
+  attributes:
+    label: Privacy check
+    options:
+    - label: I confirm that this issue contains no private information, personal details, or secrets.
+      required: true

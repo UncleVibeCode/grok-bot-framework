@@ -1,0 +1,21 @@
+# FRAMEWORK_OVERRIDES.md — [Project name]
+
+**Framework version this project follows:** [version from the framework's VERSION file, for example 1.0.0]
+**Profiles used:** [software-project | document-records | both]
+**Local framework copy:** [path or URL of the read-only local copy]
+
+This file holds this project's own tweaks to the framework. The framework copy itself is never edited, so framework updates never conflict with these tweaks.
+
+When a rule here and a framework rule disagree, this file wins for this project, unless the framework change is about safety (secrets, history, backups). In that case, ask the owner.
+
+| Date | Framework rule (file and section) | This project's override | Why |
+|------|-----------------------------------|-------------------------|-----|
+|      |                                   |                         |     |
+
+## Update log
+
+Record each framework update this project reviewed: the version, the date, and whether it was adopted, partly adopted, or skipped.
+
+| Date | From version | To version | Decision | Notes |
+|------|--------------|------------|----------|-------|
+|      |              |            |          |       |

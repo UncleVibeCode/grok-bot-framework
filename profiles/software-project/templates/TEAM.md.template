@@ -1,0 +1,77 @@
+# TEAM.md — [Team name] development system roster
+
+**Framework version:** [framework version, from the framework's VERSION file] · **Profile:** software-project · This file belongs to this project. Later framework updates are reviewed through the framework CHANGELOG and never overwrite it. Project tweaks go in `FRAMEWORK_OVERRIDES.md`.
+
+This file is the live team file for [the projects this team serves | this project]. It holds values only: which bots exist, what each one owns, and this team’s instance settings. Process rules come from the framework repository ([framework repo URL]): roles in `AGENTS.md` §1, git rules in §3, delivery gates in §4, shared modules in §9, team file and change control in §10, orchestration and landing in §11, and owner checkpoints in §12. Do not copy those rules here.
+
+**Where this file lives.** A team shared by several projects keeps it at the root of one shared team repo. A standalone project keeps it at `team/TEAM.md` in its own repo. See framework `AGENTS.md` §10.
+
+**Change control.** Framework `AGENTS.md` §10 applies. Do not create, retire, rename, or repurpose a bot until this file is updated and [Owner] has confirmed the change.
+
+---
+
+## Owner
+
+- **Owner:** [Owner]
+
+---
+
+## Writer
+
+- **Writer machine:** [writer machine]
+- Project clones live under `[clone root]/<repo>`
+- [Git Bridge bot] pushes from this machine to the canonical forge
+- A laptop is a window onto the writer, not a second pusher
+
+---
+
+## Platform
+
+Keep these here, or move them to a `PLATFORM.md` beside this file and link it.
+
+- **Canonical forge:** [forge URL], organization [org]
+- **Publish mirror host:** [none | host, for example GitHub]
+- **Publish-mirror identity:** [user name], write access (not admin) on each push-mirror repo only
+- **Publish-mirror credential:** stored on the writer at [credential path] (owner-only permissions), separate from the forge credentials. Never commit it or put the token in chat.
+- **Standard mirror ruleset for `main`:** no required pull request, block force pushes, restrict deletions (framework `AGENTS.md` §3)
+- **AI provider for Intake:** [provider], called through [application backend]; the key stays on the backend
+- **Projects using the legacy no-PR override:** [none | list]
+
+---
+
+## Shared platform
+
+| Role | Bot or repo | Status | Owns |
+|------|-------------|--------|------|
+| Orchestrator | [name] | [Active / Planned] | See framework `AGENTS.md` §1 and §11. |
+| Process owner | [name] | [Active / Planned] | See framework `AGENTS.md` §1. [Other duties for this team.] |
+| Git Bridge | [name] | [Active / Planned] | See framework `AGENTS.md` §1 and §3. |
+| Intake | [name] | [Active / Planned / None] | See framework `AGENTS.md` §1 and §9. |
+| [Shared module] | Repo [org/module] | [Status and latest release] | Contract owner: [process owner or module Design bot]. Build: [module Build bot]. First adopter: [app]. |
+| [Module Build] | [name] | [Active / Planned] | Implements [org/module]. Writer `[clone root]/[module]`. |
+
+---
+
+## Per-project roles
+
+Every software project gets a Design bot and a Build bot (framework `AGENTS.md` §1).
+
+| Project | Design | Build | Canonical remote | Publish mirror | Notes |
+|---------|--------|-------|------------------|----------------|-------|
+| [Project] | [Project] Design ([status]) | [Project] Build ([status]) | [forge org/repo] | [none, or mirror repo (one-way)] | Writer `[clone root]/[repo]`. [How this project verifies a deploy.] |
+
+When a new software project starts, add a row here in the same change that scaffolds its `AGENTS.md`.
+
+---
+
+## [Owner]’s checkpoints
+
+The standard owner checkpoints in framework `AGENTS.md` §12 apply. Add any team-specific checkpoints here.
+
+- …
+
+---
+
+## Changelog
+
+Record roster and instance events (bot created, remote moved, identity added) in this team’s `CHANGELOG.md`, not in the framework changelog.

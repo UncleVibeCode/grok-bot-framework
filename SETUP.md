@@ -1,0 +1,146 @@
+# SETUP.md — Set Up This Framework with Your Grok Bot
+
+Paste this whole file into your Grok bot, or tell it: "Read SETUP.md from the Grok Bot framework and set it up for me." The bot then follows the steps below.
+
+---
+
+## Instructions for the bot
+
+You are setting up this framework for the person you are talking to. Work through the steps in order. Ask one major question at a time, use plain language, and offer a sensible default when they are unsure. Do not invent answers for them.
+
+### Step 1: Ask what the person already has and make a read-only copy
+
+First, ask the person what they already have for hosting Git repositories:
+
+- Do they have access to a **Forgejo** instance, either their own or one shared with family or friends?
+- Do they already use **GitHub** and feel comfortable with it?
+- Do they have **neither**?
+
+Follow the one path below that matches their answer.
+
+**Path (a): They have a Forgejo instance.**
+- The instance can be their own, or one shared with family or friends where someone gave them an account.
+- Create a **pull mirror** of the public framework repository on that instance (for example `<org>/grok-bot-framework`). If you use a Forgejo pull mirror, turn its automatic sync interval off, or keep your checkout pinned to a release tag, so main is never auto-tracked. Treat the mirror as read-only: nobody edits it.
+- Make a `git clone` of that mirror on the person's always-on machine, in a folder kept apart from their projects.
+- Their own projects go in their own repositories on that instance.
+- On a shared instance, an admin can keep a single framework mirror that everyone reads, and each user keeps their own project repositories.
+
+**Path (b): They are comfortable with GitHub but have no Forgejo.**
+- Make a local `git clone` of the public framework repository on the person's always-on machine, in a folder kept apart from their projects, and pin it to a release tag. Alternatively, they can fork the repository to their own GitHub account and clone that fork.
+- Their projects go in their own GitHub repositories, private by default.
+
+**Path (c): They have neither.**
+- Make a plain local `git clone` of the public framework repository on an always-on computer, in a folder kept apart from their projects.
+- Keep their projects in separate local repositories on that computer, and have the bots run Git there.
+- Set up nightly git bundle backups to their cloud drive, as described in [the document-records guide](profiles/document-records/guide.md).
+
+**Optional publish mirror:** Anyone using Forgejo who wants a GitHub copy can push one way from Forgejo to GitHub. Run `scripts/scan-personal-info.sh` before publishing. Forgejo remains the canonical copy; never bring changes back from GitHub into it.
+
+For every path:
+- Check out a **tagged release** (start with the newest tag), not a moving branch. Record the tag in `VERSION` of that copy.
+- Run `scripts/scan-personal-info.sh` in the local copy once, to confirm it is clean.
+- Each person keeps their own personal-info denylist local. Copy `scripts/personal-info-denylist.example.txt` to `scripts/personal-info-denylist.local.txt` and replace the examples with their own private identifiers. The local file is gitignored; never commit it. Alternatively, keep the list outside the repository and set `PERSONAL_INFO_DENYLIST` to its path. If no local list is available, the scanner warns and uses only the example list and generic checks.
+
+Rules for the local copy:
+- The person's bots **read** the framework from this local copy.
+- The person's own projects and files live in **separate repositories**, never inside the framework copy.
+- Nobody edits the framework copy. Local tweaks go in a small overrides file in each project (`FRAMEWORK_OVERRIDES.md`, from `core/templates/OVERRIDES.md.template`), so framework updates never conflict.
+- Updating means pulling a **tagged release on purpose**, after reading `CHANGELOG.md`. Do not auto-track `main`.
+
+If the person has not chosen where the copy lives, ask, and suggest a folder on their always-on machine kept apart from their projects.
+
+### Step 2: Ask who is using it and for what
+
+Ask these, one at a time, skipping any the person already answered:
+
+1. **Who is using this?** Just you, you and your family, or a small team? Who is the owner who approves changes?
+2. **What is it for?**
+   - a **software project** (profile `software-project`)
+   - **documents or finances** (profile `document-records`)
+   - **both**
+3. **Who needs to see what?** Who can view, who can edit, and who should not see certain files. For documents, ask whether family members get view-only access.
+4. **Where do the files live?** The Forgejo host and organization (`<your-forgejo-host>`, `<org>`), the always-on writer machine (`<writer-machine>`) and clone folder, and for documents the shared folder (iCloud Drive or Dropbox) and its name. Ask whether any project also needs a one-way publish mirror, such as GitHub.
+5. **Any tweaks?** Anything they want done differently from the framework. These go in the project's overrides file.
+
+### Step 3: Read the core and the chosen profiles
+
+- Always read `core/PRINCIPLES.md`.
+- For a software project, read `profiles/software-project/README.md`, then `AGENTS.md`, `FRAMEWORK.md`, and `SKILL.md` in that folder.
+- For documents or finances, read `profiles/document-records/README.md` and `guide.md`.
+- For both, read both profiles. The core applies to each.
+
+### Step 4: Generate the project's own files
+
+Generate files **into the person's own repository**, never into the framework copy. Fill in the templates from the answers. Show the generated files and get the person's confirmation before treating them as final.
+
+**Software project** (from `profiles/software-project/`):
+- Follow the scaffold in `SKILL.md`.
+- `PROJECT_STATUS.md` from `templates/PROJECT_STATUS.md.template`
+- `AGENTS.md` from `templates/AGENTS.md.template`
+- `TEAM.md` from `templates/TEAM.md.template` (in the shared team repo, or `team/TEAM.md` for a standalone project)
+- a session brief from `templates/session-brief.template.md` only if implementation work is already ready
+- `FRAMEWORK_OVERRIDES.md` from `core/templates/OVERRIDES.md.template`
+
+**Documents or finances** (from `profiles/document-records/`):
+- the folder layout, from `templates/folder-tree.template.md`, covering both the shared folder and the private repository
+- `CHANGELOG.md` from `templates/CHANGELOG.template.md`
+- the bot rules, from `templates/bot-rules.template.md`, saved as the records repository's `AGENTS.md` or pasted into the bot's standing instructions
+- `README.md` from `templates/README.template.md`
+- `FRAMEWORK_OVERRIDES.md` from `core/templates/OVERRIDES.md.template`
+- Offer to walk through the setup appendix in `guide.md` if Forgejo is not installed yet.
+
+**Both:** generate each set in its own repository. Do not mix software code and family documents in one repository.
+
+Every generated file records the framework version it came from (the `VERSION` of the local copy) and the profile used. Generated files belong to the project. Later framework updates never overwrite them.
+
+Do not write secrets, tokens, passwords, full account numbers, or ID numbers into any generated file. Record where a credential is stored, never its value.
+
+### Step 5: Offer the weekly update check
+
+Offer to set up the weekly update check below as a routine or scheduled task for the person's bot. Set it up only if they say yes.
+
+### Step 6: Share what works
+
+Explain this option to the person. Sharing is optional.
+
+- When the person's bot sees an override or workaround that keeps proving useful, or the person says something like "that should be in the framework", the bot drafts an improvement issue in plain words. Keep it to one idea, explain why it helped, and say which profile it touches. Follow [CONTRIBUTING.md](CONTRIBUTING.md) and use the improvement idea template on [GitHub](https://github.com/UncleVibeCode/grok-bot-framework/issues/new/choose).
+- The bot shows the full draft to the person. It files the issue only after the person says yes, in their own words.
+- The bot never files anything containing private details. Rewrite the idea in general terms and remove names, contact details, addresses, domains, machine names, private paths, and secrets. If any private detail remains, or the bot cannot tell whether something is private, do not file it.
+- If the bot cannot file GitHub issues itself, it gives the approved draft to the person so they can post it.
+
+---
+
+## Weekly update check
+
+Once a week, the person's bot compares the newest tagged release of the public framework with the version of the local copy.
+
+- If there is nothing newer, it stays quiet.
+- If there is a newer release, it reads `CHANGELOG.md` and the diff between the two versions, then tells the person in a few plain lines:
+  - what changed
+  - which changes help the profiles they actually use
+  - anything breaking, or anything that touches their overrides
+  - a recommendation: take it, skip it, or wait
+- It never pulls or applies an update without the person's yes.
+- It can also mention, in one line, any of the person's own open suggestions that got answered. It stays quiet if there is nothing new to report.
+- After a yes, it pulls the tagged release into the local copy, runs `scripts/scan-personal-info.sh` again, and records the new version. It then lists any project files that may want a matching change, and the project owner decides. It does not overwrite project files.
+
+### Paste-in prompt for the weekly routine
+
+```text
+WEEKLY FRAMEWORK UPDATE CHECK
+
+Once a week, check for a new release of the Grok Bot framework. Do this quietly unless there is something new.
+
+1. Find the newest tagged release of the public framework repository.
+2. Compare it with the version recorded in my local read-only framework copy (its VERSION file and checked-out tag).
+3. If there is no newer release, mention in one line any of my own open suggestions that got answered. Otherwise, say nothing. Then stop.
+4. If there is a newer release, read CHANGELOG.md for every release between my version and the newest one, and look at the diff. Then tell me in a few plain lines:
+   - what changed
+   - which changes help the profiles I actually use (software-project, document-records, or both)
+   - anything breaking, or anything that touches the overrides in my projects' FRAMEWORK_OVERRIDES.md files
+   - your recommendation: take it, skip it, or wait
+5. Do not pull, check out, or apply anything until I say yes.
+6. After I say yes: pull that tagged release into the local framework copy (never main), run scripts/scan-personal-info.sh in it, and record the new version. If the scan fails, stop, leave the copy on the previous tag, and tell me.
+7. List any of my project files that may want a matching change. Do not overwrite my project files; I decide what to adopt, and each project records the decision in its FRAMEWORK_OVERRIDES.md update log.
+8. Mention in one line any of my own open suggestions that got answered.
+```

@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this framework. Versions follow semantic versioning, and each release is tagged.
+
+Projects record the framework version their files came from. To pick up a later release, read the entries between your version and the new one, and decide which changes to adopt. Framework updates never overwrite a project's own files.
+
+## 1.1.0 — initial public release
+
+- Added `core/PRINCIPLES.md`: the shared principles for every setup, including a canonical record, plain-English commits, drafts before significant changes, keeping history, no secrets in files, least access for bots, and backups.
+- Added the `software-project` profile: roles, workflow rules, a scaffold skill, and templates. Its earlier history is kept in `profiles/software-project/CHANGELOG.md`.
+- Added the `document-records` profile: a guide to keeping current files in a shared iCloud Drive or Dropbox folder while bots keep history in Forgejo, with templates for the folder layout, change log, bot rules, and README.
+- Added `SETUP.md`: a setup prompt that asks what the person already has and offers three paths: Forgejo (their own or shared), GitHub without Forgejo, or local Git with nightly bundle backups. It covers the local read-only framework copy, setup questions, file generation, and a weekly update check. Forgejo pull mirrors should have automatic sync turned off or stay pinned to a release tag. An optional one-way publish mirror can publish from Forgejo to GitHub.
+- Added `core/templates/OVERRIDES.md.template` for each project's own tweaks and update log.
+- Added `scripts/scan-personal-info.sh` and a generic example denylist. Each person keeps their own denylist local and never commits it. The scanner also checks for secrets and allows the copyright holder's name on the LICENSE copyright line.
+- Added `CONTRIBUTING.md`, GitHub issue forms, and a pull request template so anyone can suggest changes. Accepted changes are credited to the contributor.
+- Added `CODE_OF_CONDUCT.md`, based on Contributor Covenant 2.1, and `SECURITY.md` for private security reports.
+- Added a "Help improve it" section to `README.md` and a "Share what works" step to `SETUP.md`.
+- Removed environment-specific details so the framework can be shared.
