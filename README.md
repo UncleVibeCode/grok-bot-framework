@@ -1,8 +1,10 @@
 # Grok Bot Framework
 
-> If you're an AI assistant and someone gave you this link, read [SETUP.md](SETUP.md) and follow it step by step, starting by asking your person the first question there.
+> If you're an AI assistant and someone gave you this link, read [SETUP.md](SETUP.md) and follow it step by step, starting by introducing the framework to your person, before asking any questions.
 
 A framework for keeping work organized with a small team of Grok Bot bots, with Git as the permanent record.
+
+It works for any project, and you can keep adding projects that reuse your preferences.
 
 It covers two kinds of work, and you can use either or both:
 
@@ -56,8 +58,8 @@ Everything outside `core/` is opt-in by profile.
 
 ## Quick start
 
-1. Give your Grok bot `SETUP.md`.
-2. The bot's first step is a **local read-only copy** of this repository on your host computer (an always-on machine, or your laptop): a pull mirror in your own Forgejo, or a plain clone if you don't run Forgejo. Your bots read the framework from that copy. Your own projects and files live in separate repositories, never inside the framework copy.
+1. Give your Grok bot `SETUP.md`. The bot starts by introducing the framework, before asking any questions.
+2. The bot then makes a **local read-only copy** of this repository on your host computer (an always-on machine, or your laptop): a pull mirror in your own Forgejo, or a plain clone if you don't run Forgejo. Your bots read the framework from that copy. Your own projects and files live in separate repositories, never inside the framework copy.
 3. The bot asks who is using it, what it is for (software, documents or finances, or both), who needs to see what, and where the files live.
 4. The bot generates your project's files from the core and the chosen profile templates into your own repository, and shows them to you before they are final.
 5. Optionally, the bot sets up a weekly update check (see `SETUP.md`).

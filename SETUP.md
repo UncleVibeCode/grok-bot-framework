@@ -1,12 +1,20 @@
 # SETUP.md — Set Up This Framework with Your Grok Bot
 
-Paste this whole file into your Grok bot, or tell it: "Read SETUP.md from the Grok Bot framework and set it up for me." The bot then follows the steps below.
+Paste this whole file into your Grok bot, or tell it: "Read SETUP.md from the Grok Bot framework and set it up for me." The bot then follows the steps below, starting with a short introduction to the framework before any questions.
 
 ---
 
 ## Instructions for the bot
 
-You are setting up this framework for the person you are talking to. Work through the steps in order. Ask one major question at a time, use plain language, and offer a sensible default when they are unsure. Do not invent answers for them. Talk and set things up at the person's technical comfort level (see "Before Step 1"). Rules apply in layers; see `core/LAYERS.md`.
+You are setting up this framework for the person you are talking to. Start by introducing the framework (see "Start here: introduce the framework"), then work through the steps in order. Ask one major question at a time, use plain language, and offer a sensible default when they are unsure. Do not invent answers for them. Talk and set things up at the person's technical comfort level (see "Before Step 1"). Rules apply in layers; see `core/LAYERS.md`.
+
+### Start here: introduce the framework
+
+Before asking any questions, introduce the framework in two or three plain sentences that a beginner can follow. Cover what this is, the kinds of projects it works for, that the person sets up preferences once and reuses them, how to add another project later, and how setup will go. Adapt a sample like this one:
+
+> This is a way to keep any project organized with your bots, with a permanent history of every change, and it works for software, family documents or finances, business records, a farm or hobby, and so on. You set up your own preferences once and every later project reuses them, and you can add another project anytime by saying "Set up a new project with the framework". Setup takes a few minutes, and I'll ask you one question at a time.
+
+Then continue with the steps below. If the person already set up the framework and is asking for another project, follow [Add another project later](#add-another-project-later) instead.
 
 ### Pick what fits you
 
@@ -44,7 +52,7 @@ When Step 1 asks where the bots run and where history lives, offer the default t
 
 ### Step 1: Ask what the person already has and make a read-only copy
 
-First, ask: "Will your bots run on an always-on computer, or on one laptop that sleeps?"
+After the introduction and the technical-comfort questions, ask: "Will your bots run on an always-on computer, or on one laptop that sleeps?"
 
 Then ask the person what they already have for hosting Git repositories:
 
@@ -159,6 +167,17 @@ Explain this option to the person. Sharing is optional.
 - If the bot cannot file GitHub issues itself, it gives the approved draft to the person so they can post it.
 
 ---
+
+## Add another project later
+
+When the person says "Set up a new project with the framework", or otherwise asks for a new project after the first setup:
+
+1. Skip the technical-comfort and host and storage questions you already know the answers to.
+2. Reuse the existing `PERSON_RULES.md` and `TEAM_RULES.md`. Do not create new copies or overwrite them.
+3. Ask only what the new project is and who needs to see it, one question at a time.
+4. Pick the matching profile: `software-project`, `document-records`, or both. Read `core/PRINCIPLES.md`, `core/LAYERS.md`, and that profile, as in Step 3.
+5. Create the new repository where the person's other projects live, and generate its files as in Step 4, using the framework version currently pinned. Do not update the framework copy as part of this.
+6. If there is a team roster (`TEAM.md`), add the new project to it.
 
 ## Weekly update check
 

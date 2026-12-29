@@ -4,6 +4,14 @@ All notable changes to this framework. Versions follow semantic versioning, and 
 
 Projects record the framework version their files came from. To pick up a later release, read the entries between your version and the new one, and decide which changes to adopt. Framework updates never overwrite a project's own files.
 
+## 1.3.0 — 2026-12-29
+
+Non-breaking.
+
+- Setup now starts with a short plain-language introduction: the framework works for any kind of project, personal preferences are set once and reused, and the person can add another project anytime by saying "Set up a new project with the framework".
+- Added an "Add another project later" section to `SETUP.md`. For each new project, the bot reuses the person's existing preferences, host and storage choices, and `PERSON_RULES.md` and `TEAM_RULES.md`; asks only what the new project is and who needs to see it; creates it at the currently pinned framework version; and adds it to the team roster if there is one.
+- `README.md` now says near the top that the framework works for any project and that more projects can be added.
+
 ## 1.2.0 — 2026-12-29
 
 - Added `core/LAYERS.md`, linked from the principles, README, and setup. Rules apply in layers: general, person, team, project, then a single instruction from the owner. The more specific layer wins, and no layer may loosen a safety rule.
