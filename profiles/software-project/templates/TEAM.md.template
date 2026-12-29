@@ -21,7 +21,7 @@ This file is the live team file for [the projects this team serves | this projec
 - **Writer machine:** [writer machine]
 - Project clones live under `[clone root]/<repo>`
 - [Git Bridge bot] pushes from this machine to the canonical forge
-- A laptop is a window onto the writer, not a second pusher
+- The writer is the host computer (an always-on machine, or your laptop). If the writer is a laptop, that laptop is the only writer. Otherwise, a laptop is a window onto the writer, not a second pusher
 
 ---
 

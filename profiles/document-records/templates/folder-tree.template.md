@@ -31,7 +31,7 @@ Only current files go here. Never "v2", "final", or dated duplicate copies.
 
 ## Private repository (what the bots use)
 
-Location: Forgejo on [always-on machine], repository `<org>/[records-repo]` (private)
+Location: Forgejo on [host computer: an always-on machine, or your laptop], repository `<org>/[records-repo]` (private)
 
 ```text
 [records-repo]/

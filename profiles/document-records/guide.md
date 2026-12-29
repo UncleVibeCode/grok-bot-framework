@@ -10,7 +10,7 @@ This is the guide for the **document-records** profile. It builds on the shared 
 When you revise budgets, tax sheets, and account summaries over and over, it is easy to end up with confusing copies like `Budget_v3_final_REAL.xlsx`. This setup solves that by splitting your files into two places:
 
 1. **One clean shared folder for you and your family** (in **iCloud Drive** or **Dropbox**, your choice). It holds **only the current version** of each file, never "v2" or "final" copies.
-2. **A hidden history vault on your always-on computer** (run by a free tool called **Forgejo**). Only your Grok bots touch it. Every time a bot updates a file, it saves a permanent record of what changed and why, then copies the fresh file into your shared family folder.
+2. **A hidden history vault on your host computer (an always-on machine, or your laptop)** (run by a free tool called **Forgejo**). Only your Grok bots touch it. Every time a bot updates a file, it saves a permanent record of what changed and why, then copies the fresh file into your shared family folder.
 
 You never have to manage versions yourself. You just ask your Grok bot in plain English to explain changes, show an older date, or undo a mistake.
 
@@ -27,7 +27,7 @@ You never have to manage versions yourself. You just ask your Grok bot in plain 
 1. **One Shared Family Folder (iCloud Drive or Dropbox):** Pick whichever you prefer. Both work the same way.
    - **iCloud Drive:** Share one folder with per-person permissions (*View Only* for family; *Can Make Changes* for you and optionally one backup person).
    - **Dropbox:** Share one folder with *Can view* for family and *Can edit* for you (and an optional backup person). Bonus: Dropbox has a built-in **Grok Bot connector**, so your bot can read and update the shared folder directly.
-2. **History Stays Out of Sight in Forgejo:** Forgejo is a free, open-source, self-hosted Git server running on an always-on computer at your house (a Mac, or another machine that stays on). Your family never sees it and never needs an account. When a bot changes a file, it commits the update with a plain-English message (date, file, what changed, why, and the source; for example, *"Updated December brokerage balances from the brokerage statement"*), then copies the current file into your shared folder. **The repository is the real record; the shared folder is a live mirror.**
+2. **History Stays Out of Sight in Forgejo:** Forgejo is a free, open-source, self-hosted Git server running on your host computer (an always-on machine, or your laptop). Your family never sees it and never needs an account. When a bot changes a file, it commits the update with a plain-English message (date, file, what changed, why, and the source; for example, *"Updated December brokerage balances from the brokerage statement"*), then copies the current file into your shared folder. **The repository is the real record; the shared folder is a live mirror.**
 3. **Ask Your Bot Instead of Hunting for Old Files:** You never dig through archives. Ask things like *"What changed in the budget since November?"*, *"Show me the tax file as it was on March 1"*, or *"Undo yesterday's change."* Your bot reads history, answers in plain English, or restores the file and updates the shared folder.
 4. **Drafts First for Big Changes:** For significant updates, your bot puts the proposed file in a private **Drafts for Review** folder first. Once you approve, the bot commits the change and mirrors it to the family folder. Small routine updates can follow rules you set up front, with only unclear items sent to you.
 5. **Best File Formats:** Keep frequently changing numbers in CSV or simple spreadsheets when possible so line-by-line changes show up automatically. Excel (`.xlsx`) and PDF files are completely fine to store and restore. Git just cannot show line-by-line differences inside them, so your bot compares versions by opening both files.
@@ -72,7 +72,7 @@ A fill-in version of this layout is in [`templates/folder-tree.template.md`](tem
 
 ## View 2: Behind the Scenes — What the Bots Do in Forgejo
 
-Your bots work inside a private Forgejo repository on your always-on computer. Your family never sees this folder.
+Your bots work inside a private Forgejo repository on your host computer (an always-on machine, or your laptop). Your family never sees this folder.
 
 ### Repository Layout *(example structure)*
 ```text
@@ -132,6 +132,20 @@ flowchart LR
 ## If You'd Rather Not Run a Server
 
 You do not have to host Forgejo yourself. A **private GitHub repository** works the same way for your Grok bots and removes the need to keep a computer running or update server software. The tradeoff is simple: your file history lives on GitHub's servers instead of only in your house.
+
+---
+
+## Laptop variant
+
+If your host is one laptop that sleeps, the same records setup works with these differences:
+
+- The laptop is the only writer.
+- Use local repositories, and a framework clone pinned to a release tag.
+- Live documents may sync through iCloud Drive or Dropbox, but never put a live repository in iCloud Drive or Dropbox.
+- The offsite copy is a private GitHub remote, or git bundles copied to the cloud drive, made while the laptop is awake, plus Time Machine or the operating system's backup.
+- Scheduled jobs and the weekly check run while the laptop is awake; a missed run happens once after wake and never piles up.
+- Nothing happens while it is asleep.
+- Moving up: push all branches and tags, or `git bundle create … --all`, clone on the new host, verify `git log`, then move jobs and update the writer in the team file.
 
 ---
 

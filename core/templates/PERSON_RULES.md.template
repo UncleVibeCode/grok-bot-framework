@@ -1,0 +1,26 @@
+# PERSON_RULES.md — [Person]
+
+**Framework version:** [version from the framework's VERSION file]
+**Layer:** Person. See the framework's core/LAYERS.md.
+
+This file holds one person's own rules. It is more specific than the framework core and profile, and less specific than team and project rules. A safety rule (secrets, history, backups, access) may be tightened here but never loosened.
+
+## Technical comfort
+
+**Technical comfort:** [new to this | some experience | developer]
+
+The setup bot records this line before Step 1 of SETUP.md, from one or two friendly questions and from how the person writes.
+
+| Level | How the bot talks | What it sets up |
+|-------|-------------------|-----------------|
+| New to this | Plain words, no jargon, and no commands shown. The bot does the steps. | The simplest setup: cloud-drive history or the GitHub website, with no Forgejo. |
+| Some experience | Brief explanations, with commands shown when that helps. | The options the person chooses. |
+| Developer | Concise and technical. | Every option. |
+
+The person can change the level at any time, for example by saying "explain more" or "less detail". The bot then updates this line.
+
+## Rules
+
+| Date | Rule changed | Why |
+|------|--------------|-----|
+|      |              |     |

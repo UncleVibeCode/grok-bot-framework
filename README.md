@@ -11,6 +11,19 @@ It covers two kinds of work, and you can use either or both:
 
 Both build on the same small set of core principles.
 
+## Pick what fits you
+
+These are equal choices. Pick the host and the place your history lives that fit you. You can switch later.
+
+| Choice | What you get | What you give up | Switch later |
+|---|---|---|---|
+| Always-on host (home server or Mac mini) | Bots and scheduled jobs run around the clock; can host Forgejo | Needs a machine that stays on | Move to a laptop by cloning the repos there |
+| Solo laptop | Nothing extra to buy or run; works anywhere | Nothing runs while it sleeps; jobs catch up when it wakes | Move to always-on by pushing or copying the repos with full history |
+| Forgejo | Private, self-hosted, pull requests and mirrors | Needs an always-on machine | Move to GitHub or local later |
+| GitHub | Hosted, private repos, offsite copy | Needs an account; history sits with a host | Move to Forgejo or local later |
+| Local only | No accounts or servers | Backups are your job | Push to GitHub or Forgejo later with full history |
+
+
 ## Help improve it
 
 Did a tweak work well for you? Found a problem or have a question? Anyone can suggest a change through a GitHub issue or pull request. Read **[CONTRIBUTING.md](CONTRIBUTING.md)** to learn how. Please leave out private information.
@@ -26,6 +39,9 @@ Did a tweak work well for you? Found a problem or have a question? Anyone can su
 | Path | What it is |
 |------|------------|
 | `core/PRINCIPLES.md` | The shared principles every setup uses. Kept small. |
+| `core/LAYERS.md` | How rules apply in layers, from the framework down to a single instruction. |
+| `core/templates/PERSON_RULES.md.template` | Optional file for one person's own rules, including their technical comfort. |
+| `core/templates/TEAM_RULES.md.template` | Optional file for a team's own rules. |
 | `core/templates/OVERRIDES.md.template` | The small overrides file each project keeps for its own tweaks. |
 | `profiles/software-project/` | The software team framework: roles, workflow rules, scaffold skill, and templates. |
 | `profiles/document-records/` | The file-history guide, plus templates for the folder layout, change log, bot rules, and README. |
@@ -41,7 +57,7 @@ Everything outside `core/` is opt-in by profile.
 ## Quick start
 
 1. Give your Grok bot `SETUP.md`.
-2. The bot's first step is a **local read-only copy** of this repository on your always-on machine: a pull mirror in your own Forgejo, or a plain clone if you don't run Forgejo. Your bots read the framework from that copy. Your own projects and files live in separate repositories, never inside the framework copy.
+2. The bot's first step is a **local read-only copy** of this repository on your host computer (an always-on machine, or your laptop): a pull mirror in your own Forgejo, or a plain clone if you don't run Forgejo. Your bots read the framework from that copy. Your own projects and files live in separate repositories, never inside the framework copy.
 3. The bot asks who is using it, what it is for (software, documents or finances, or both), who needs to see what, and where the files live.
 4. The bot generates your project's files from the core and the chosen profile templates into your own repository, and shows them to you before they are final.
 5. Optionally, the bot sets up a weekly update check (see `SETUP.md`).

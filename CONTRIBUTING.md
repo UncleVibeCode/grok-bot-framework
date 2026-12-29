@@ -42,3 +42,7 @@ The GitHub repository is a **read-only publish mirror**. Maintainers review issu
 ## Review timing
 
 Maintainers aim to acknowledge new issues and pull requests within about a week. Not every suggestion will be accepted; some are useful but specific to one setup, and those are best kept in your overrides file.
+
+## Releases
+
+Every tagged version ships with release notes on GitHub and on the upstream host in the same landing. The release notes match the corresponding entry in CHANGELOG.md.

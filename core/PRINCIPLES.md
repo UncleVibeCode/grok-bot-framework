@@ -20,6 +20,7 @@ These principles apply to every setup built from this framework, whether it is a
 
 ## How this framework is used
 
-- The framework itself is a read-only reference. Keep a local copy on your always-on machine, and keep your own projects and files in separate repositories. See `SETUP.md`.
+- The framework itself is a read-only reference. Keep a local copy on your host computer (an always-on machine, or your laptop), and keep your own projects and files in separate repositories. See `SETUP.md`.
 - Files generated for your project belong to your project. They record the framework version they came from.
 - Local tweaks go in a small overrides file in your project (`core/templates/OVERRIDES.md.template`), never as edits to the framework copy.
+- Rules apply in layers. When layers disagree, the more specific layer wins, but no layer may loosen a safety rule. See `core/LAYERS.md`.

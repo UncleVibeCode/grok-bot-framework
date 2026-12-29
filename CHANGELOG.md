@@ -4,6 +4,17 @@ All notable changes to this framework. Versions follow semantic versioning, and 
 
 Projects record the framework version their files came from. To pick up a later release, read the entries between your version and the new one, and decide which changes to adopt. Framework updates never overwrite a project's own files.
 
+## 1.2.0 — 2026-12-29
+
+- Added `core/LAYERS.md`, linked from the principles, README, and setup. Rules apply in layers: general, person, team, project, then a single instruction from the owner. The more specific layer wins, and no layer may loosen a safety rule.
+- Added optional `PERSON_RULES.md` and `TEAM_RULES.md` templates under `core/templates`. `TEAM.md` stays the roster and values file. The team repo may hold `TEAM_RULES.md`.
+- Setup now starts by working out how technical the person is, and records a Technical comfort line (new to this, some experience, or developer) in `PERSON_RULES.md`. That level sets how the bot talks and what it sets up. The software and document profiles read it for their communication defaults.
+- Added a "Pick what fits you" table of equal host and storage choices to the README and setup. Setup Step 1 first asks whether the bots run on an always-on computer or on one laptop that sleeps. "Always-on machine" now reads as the host computer, which may be an always-on machine or a laptop.
+- Added solo-laptop wording, and a laptop variant in the document-records guide.
+- Setup Step 4 can generate the optional Person and Team files, and the tweaks question asks which layer each tweak belongs in.
+- Promoted review, status, intake, and improvement practices into the software-project rules.
+- Added a "Releases" section to `CONTRIBUTING.md`: every tagged version ships with release notes on GitHub and the upstream host in the same landing, matching `CHANGELOG.md`.
+
 ## 1.1.1 — 2026-12-29
 
 - Added a note at the top of `README.md` telling an AI assistant that was given the repository link to read `SETUP.md` and follow it step by step.

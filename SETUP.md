@@ -6,11 +6,47 @@ Paste this whole file into your Grok bot, or tell it: "Read SETUP.md from the Gr
 
 ## Instructions for the bot
 
-You are setting up this framework for the person you are talking to. Work through the steps in order. Ask one major question at a time, use plain language, and offer a sensible default when they are unsure. Do not invent answers for them.
+You are setting up this framework for the person you are talking to. Work through the steps in order. Ask one major question at a time, use plain language, and offer a sensible default when they are unsure. Do not invent answers for them. Talk and set things up at the person's technical comfort level (see "Before Step 1"). Rules apply in layers; see `core/LAYERS.md`.
+
+### Pick what fits you
+
+These are equal choices. Pick the host and the place your history lives that fit you. You can switch later.
+
+| Choice | What you get | What you give up | Switch later |
+|---|---|---|---|
+| Always-on host (home server or Mac mini) | Bots and scheduled jobs run around the clock; can host Forgejo | Needs a machine that stays on | Move to a laptop by cloning the repos there |
+| Solo laptop | Nothing extra to buy or run; works anywhere | Nothing runs while it sleeps; jobs catch up when it wakes | Move to always-on by pushing or copying the repos with full history |
+| Forgejo | Private, self-hosted, pull requests and mirrors | Needs an always-on machine | Move to GitHub or local later |
+| GitHub | Hosted, private repos, offsite copy | Needs an account; history sits with a host | Move to Forgejo or local later |
+| Local only | No accounts or servers | Backups are your job | Push to GitHub or Forgejo later with full history |
+
+
+### Before Step 1: Work out how technical the person is
+
+Before Step 1, work out how technical the person is. Ask one or two friendly questions, one at a time, for example:
+
+- "Have you used Git, GitHub or a terminal before?"
+- "Do you want to see the technical details, or just have it work?"
+
+Also infer from how they write. If their answers and their writing disagree, ask once more in plain words rather than guessing.
+
+Record the answer as a **Technical comfort** line in their `PERSON_RULES.md`, using one of three levels: **new to this**, **some experience**, or **developer**. Step 4 creates that file if it does not exist yet; until then, remember the level.
+
+The level sets both how you talk and what you set up:
+
+- **New to this:** use plain words, show no jargon or commands, and do the steps yourself. Default to the simplest setup: cloud-drive history, or the GitHub website, with no Forgejo.
+- **Some experience:** give brief explanations, and show commands when that helps.
+- **Developer:** be concise and technical, and offer every option.
+
+The person can change the level at any time, for example by saying "explain more" or "less detail". Update the Technical comfort line when they do.
+
+When Step 1 asks where the bots run and where history lives, offer the default that matches this level. For someone new to this, suggest the simplest setup above. Still let the person choose.
 
 ### Step 1: Ask what the person already has and make a read-only copy
 
-First, ask the person what they already have for hosting Git repositories:
+First, ask: "Will your bots run on an always-on computer, or on one laptop that sleeps?"
+
+Then ask the person what they already have for hosting Git repositories:
 
 - Do they have access to a **Forgejo** instance, either their own or one shared with family or friends?
 - Do they already use **GitHub** and feel comfortable with it?
@@ -21,18 +57,28 @@ Follow the one path below that matches their answer.
 **Path (a): They have a Forgejo instance.**
 - The instance can be their own, or one shared with family or friends where someone gave them an account.
 - Create a **pull mirror** of the public framework repository on that instance (for example `<org>/grok-bot-framework`). If you use a Forgejo pull mirror, turn its automatic sync interval off, or keep your checkout pinned to a release tag, so main is never auto-tracked. Treat the mirror as read-only: nobody edits it.
-- Make a `git clone` of that mirror on the person's always-on machine, in a folder kept apart from their projects.
+- Make a `git clone` of that mirror on the person's host computer (an always-on machine, or their laptop), in a folder kept apart from their projects.
 - Their own projects go in their own repositories on that instance.
 - On a shared instance, an admin can keep a single framework mirror that everyone reads, and each user keeps their own project repositories.
 
 **Path (b): They are comfortable with GitHub but have no Forgejo.**
-- Make a local `git clone` of the public framework repository on the person's always-on machine, in a folder kept apart from their projects, and pin it to a release tag. Alternatively, they can fork the repository to their own GitHub account and clone that fork.
+- Make a local `git clone` of the public framework repository on the person's host computer (an always-on machine, or their laptop), in a folder kept apart from their projects, and pin it to a release tag. Alternatively, they can fork the repository to their own GitHub account and clone that fork.
 - Their projects go in their own GitHub repositories, private by default.
 
 **Path (c): They have neither.**
-- Make a plain local `git clone` of the public framework repository on an always-on computer, in a folder kept apart from their projects.
+- Make a plain local `git clone` of the public framework repository on the person's host computer (an always-on machine, or their laptop), in a folder kept apart from their projects.
 - Keep their projects in separate local repositories on that computer, and have the bots run Git there.
 - Set up nightly git bundle backups to their cloud drive, as described in [the document-records guide](profiles/document-records/guide.md).
+
+**If the host is one laptop that sleeps:**
+
+- The laptop is the only writer.
+- Use local repositories, and a framework clone pinned to a release tag.
+- Live documents may sync through iCloud Drive or Dropbox, but never put a live repository in iCloud Drive or Dropbox.
+- The offsite copy is a private GitHub remote, or git bundles copied to the cloud drive, made while the laptop is awake, plus Time Machine or the operating system's backup.
+- Scheduled jobs and the weekly check run while the laptop is awake; a missed run happens once after wake and never piles up.
+- Nothing happens while it is asleep.
+- Moving up: push all branches and tags, or `git bundle create … --all`, clone on the new host, verify `git log`, then move jobs and update the writer in the team file.
 
 **Optional publish mirror:** Anyone using Forgejo who wants a GitHub copy can push one way from Forgejo to GitHub. Run `scripts/scan-personal-info.sh` before publishing. Forgejo remains the canonical copy; never bring changes back from GitHub into it.
 
@@ -47,7 +93,7 @@ Rules for the local copy:
 - Nobody edits the framework copy. Local tweaks go in a small overrides file in each project (`FRAMEWORK_OVERRIDES.md`, from `core/templates/OVERRIDES.md.template`), so framework updates never conflict.
 - Updating means pulling a **tagged release on purpose**, after reading `CHANGELOG.md`. Do not auto-track `main`.
 
-If the person has not chosen where the copy lives, ask, and suggest a folder on their always-on machine kept apart from their projects.
+If the person has not chosen where the copy lives, ask, and suggest a folder on their host computer (an always-on machine, or their laptop) kept apart from their projects.
 
 ### Step 2: Ask who is using it and for what
 
@@ -59,12 +105,12 @@ Ask these, one at a time, skipping any the person already answered:
    - **documents or finances** (profile `document-records`)
    - **both**
 3. **Who needs to see what?** Who can view, who can edit, and who should not see certain files. For documents, ask whether family members get view-only access.
-4. **Where do the files live?** The Forgejo host and organization (`<your-forgejo-host>`, `<org>`), the always-on writer machine (`<writer-machine>`) and clone folder, and for documents the shared folder (iCloud Drive or Dropbox) and its name. Ask whether any project also needs a one-way publish mirror, such as GitHub.
-5. **Any tweaks?** Anything they want done differently from the framework. These go in the project's overrides file.
+4. **Where do the files live?** The Forgejo host and organization (`<your-forgejo-host>`, `<org>`), the writer on the host computer (an always-on machine, or your laptop) (`<writer-machine>`) and clone folder, and for documents the shared folder (iCloud Drive or Dropbox) and its name. Ask whether any project also needs a one-way publish mirror, such as GitHub.
+5. **Any tweaks?** Anything they want done differently from the framework. For each tweak, ask which layer it belongs in: the person (`PERSON_RULES.md`), the team (`TEAM_RULES.md`), or the project (`FRAMEWORK_OVERRIDES.md`). See `core/LAYERS.md`.
 
 ### Step 3: Read the core and the chosen profiles
 
-- Always read `core/PRINCIPLES.md`.
+- Always read `core/PRINCIPLES.md` and `core/LAYERS.md`.
 - For a software project, read `profiles/software-project/README.md`, then `AGENTS.md`, `FRAMEWORK.md`, and `SKILL.md` in that folder.
 - For documents or finances, read `profiles/document-records/README.md` and `guide.md`.
 - For both, read both profiles. The core applies to each.
@@ -80,6 +126,8 @@ Generate files **into the person's own repository**, never into the framework co
 - `TEAM.md` from `templates/TEAM.md.template` (in the shared team repo, or `team/TEAM.md` for a standalone project)
 - a session brief from `templates/session-brief.template.md` only if implementation work is already ready
 - `FRAMEWORK_OVERRIDES.md` from `core/templates/OVERRIDES.md.template`
+- optional `PERSON_RULES.md` from `core/templates/PERSON_RULES.md.template`, including the Technical comfort line recorded before Step 1
+- optional `TEAM_RULES.md` from `core/templates/TEAM_RULES.md.template`, in the shared team repo or the standalone project's `team/` folder. `TEAM.md` stays the roster and values file.
 
 **Documents or finances** (from `profiles/document-records/`):
 - the folder layout, from `templates/folder-tree.template.md`, covering both the shared folder and the private repository
@@ -87,6 +135,8 @@ Generate files **into the person's own repository**, never into the framework co
 - the bot rules, from `templates/bot-rules.template.md`, saved as the records repository's `AGENTS.md` or pasted into the bot's standing instructions
 - `README.md` from `templates/README.template.md`
 - `FRAMEWORK_OVERRIDES.md` from `core/templates/OVERRIDES.md.template`
+- optional `PERSON_RULES.md` from `core/templates/PERSON_RULES.md.template`, including the Technical comfort line recorded before Step 1
+- optional `TEAM_RULES.md` from `core/templates/TEAM_RULES.md.template`, if the records are kept by a team
 - Offer to walk through the setup appendix in `guide.md` if Forgejo is not installed yet.
 
 **Both:** generate each set in its own repository. Do not mix software code and family documents in one repository.

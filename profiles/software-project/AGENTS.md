@@ -2,7 +2,7 @@
 
 This file is the primary instruction set for Design bots, Build bots, and the shared bots that support them, whichever chat or agent tool runs them.
 
-**Rule priority:** Project-specific `AGENTS.md` (if present) overrides this framework file for domain content. Shared process rules in this file still apply unless explicitly overridden.
+**Rule priority:** Project-specific `AGENTS.md` (if present) overrides this framework file for domain content. Shared process rules in this file still apply unless explicitly overridden, except safety rules (secrets, history, backups, access), which a project may tighten but never loosen. See `core/LAYERS.md`.
 
 **Team file:** Each team keeps its live values in a team file: the named bots and what each one owns, the owner, the writer machine, the clone root, the canonical forge and organization, the publish-mirror identity, the shared modules, and the AI provider for Intake. This framework repository holds rules and templates only, never live team data. §10 says where the team file lives. The team file is the source of truth for which bots exist and what each one owns. Do not invent a new development-bot role without updating the team file.
 
@@ -85,6 +85,8 @@ An increment is not ready for Build just because Design finished the product sto
 3. After merge and deploy, **factual close-out** is done by Build and/or Git Bridge in the same flow: mark the brief implemented, refresh current state and stamps, close cited open items, and add the changelog row. Do not leave this for a later Design session.
 4. Design is notified of the result. Design writes only new decisions, not secretary work after a successful ship.
 
+Batch related items into fewer pull requests, and keep one pull request open for landing per stream. Bundle doc updates into the related code pull request. A Design verdict stays valid after a restack when `git patch-id` is unchanged, or when only changelog or docs rows changed.
+
 ### Git: the canonical forge
 
 Every project’s source of truth is its remote on the canonical forge (for example, a self-hosted Forgejo). The team file names the forge and organization. People and bots develop only there.
@@ -102,7 +104,7 @@ Every project’s source of truth is its remote on the canonical forge (for exam
 
 ### Multi-machine use
 
-One machine is the writer, with project clones under the clone root (`<clone root>/<repo>`). The team file names both. Git Bridge pushes from that machine. A laptop opens a session on that machine. It does not keep a second clone as another pusher. The project `AGENTS.md` names the writer and the clone path.
+One machine is the writer: your host computer (an always-on machine, or your laptop). If the writer is a laptop, that laptop is the only writer. Project clones live under the clone root (`<clone root>/<repo>`). The team file names both. Git Bridge pushes from that machine. A laptop opens a session on that machine. It does not keep a second clone as another pusher. The project `AGENTS.md` names the writer and the clone path.
 
 ---
 
@@ -148,6 +150,15 @@ Before considering a design session or an implementation task complete:
 - [ ] Unresolved or out-of-scope issues were escalated to the process owner
 
 
+**Review discipline**
+
+- Stay silent when there is nothing to relay.
+- Send one ready notice, with the test evidence in the pull request.
+- Give each pull request one owner and one Design pass.
+- Block a pull request only for a real bug, a failed gate, or a wrong shipped doc. Nits become follow-ups. Repeat catches become lint, test, or CI checks.
+- Optional check: date and time tests pass in more than one time zone.
+- Split and refactor pull requests change no behavior.
+
 ## 4a. Design session capture
 
 Chat history is not the source of truth, whether the conversation is in a named Design bot or anywhere else. The project Design bot is responsible for getting confirmed work into the project’s repo on the canonical forge.
@@ -187,6 +198,8 @@ Update it after every significant decision. Factual ship notes (what landed, bui
 
 When work on a project reveals a reusable process improvement, elevate it to this framework repository right away so every project benefits.
 
+Propose generic improvements upstream through CONTRIBUTING. Keep person, team, or project rules in that layer's file. Never edit the read-only framework copy.
+
 - Project-specific lessons stay in that project’s `AGENTS.md` or living status document.
 - Process lessons come here (`AGENTS.md` and `FRAMEWORK.md`).
 - Roster lessons and instance values go in the team file.
@@ -198,8 +211,10 @@ When work on a project reveals a reusable process improvement, elevate it to thi
 
 ## 8. Communication Preferences (default)
 
+- Read the **Technical comfort** line in the person's `PERSON_RULES.md` and match it. **New to this:** plain words, no jargon, and no commands shown; the bot does the steps. **Some experience:** brief explanations, with commands shown when that helps. **Developer:** concise and technical, with every option. If the person says "explain more" or "less detail", change how you talk and update that line.
 - Prefer plain language.
 - One major question at a time when decisions are needed.
+- Status never relies on color alone. Pair it with an icon or shape and a text label.
 - Explain the “why” behind recommendations.
 - Keep outputs scannable.
 
@@ -225,6 +240,7 @@ Some capabilities are the same in every app that needs them, such as in-app feed
 
 - The interviewer uses the AI provider configured for Intake, called through an application backend, and streams a live chat so the item can be fleshed out in one sitting.
 - Intake runs the interview against the pinned contract. It does not invent or silently change the contract.
+- Intake verifies each item against the current build. It closes stale or fixed items with a note and never deletes them. It sends clear bugs to Build via the coordinator, and labels grey-area items for the owner.
 - Product feedback items go to that project’s Design bot, or to Build when the bug is already well specified. They stay in the application repo and never go back into the module.
 - If Intake or a project Design bot learns the shared interview is missing something (a field, a prompt, or offline-save behavior), they file a refinement against the module repo instead of adding a one-off interview flow in the app. The contract owner decides the change. After Git Bridge lands it, tag a release; each app pins the new version when it is ready.
 - The contract defines the required item fields. As an example default, a completed item includes at least: title, type (bug or request), expected vs actual, reproduction steps, severity, screen or route, and build stamp.
@@ -239,7 +255,7 @@ Some capabilities are the same in every app that needs them, such as in-app feed
 - **Several projects that share one bot team** keep the set at the root of one shared team repo. Every project `AGENTS.md` points at that repo.
 - This framework repository contains no live team data, only `templates/TEAM.md.template`.
 
-Rules live in this framework. Values live in the team file. The team file does not restate rules; it points back here.
+Rules shared by every team live in this framework. Values live in the team file. `TEAM.md` stays the roster and values file. The team repo may also hold `TEAM_RULES.md` for rules this team chose for itself; see `core/LAYERS.md`. The team file does not restate the framework's rules; it points back here.
 
 **Scope.** The team file covers the software development team. Bots that are not part of software development (shopping, insurance, file organizing, and so on) are out of scope.
 
@@ -271,6 +287,11 @@ Roster changes need the owner’s confirmation of the content. Factual stamps do
 - Orchestrator sequences colliding work on the same repo, the writer machine, or the Git Bridge queue. Timing questions about a push, merge, wait, or lock are decided by Orchestrator without asking the owner. Bots ping Orchestrator, not the owner, to check that concurrent work will not step on other work.
 - Anything from the software team that would reach the owner goes through Orchestrator first, unless the owner is already in that bot’s chat. Orchestrator either handles it or presents the checkpoint to the owner. If two approved product streams compete for attention and the question is which product matters more, that is an owner checkpoint, presented by Orchestrator.
 - If Orchestrator cannot resolve something, or the work is outside the software team, it escalates to the process owner.
+
+
+**Status routing.** Status goes to the coordinator bot, which rolls it up. Status includes started, pull request ready, landed, merged, deploy results, and FYIs. The owner gets only decision cards and questions only they can answer, in the owning chat. Status-only messages do not wake the coordinator; only handoffs, blockers, or must-act items do. CI and deploy failure alerts go to the coordinator. Escalate to the owner only on a pattern, and at most once a week per pattern. A pattern is the same workflow failing on 3 or more commits in a week, the same commit failing 3 or more times, or a new error that repeats.
+
+**Batching.** Batch related items into fewer pull requests, and keep one pull request open for landing per stream. Bundle doc updates into the related code pull request. A Design verdict stays valid after a restack when `git patch-id` is unchanged, or when only changelog or docs rows changed.
 
 **Landing work.** Orchestrator is the concurrency check. If it sees no collision and has not held the repo, the writer, or the Git Bridge queue, Git Bridge lands or merges the work.
 

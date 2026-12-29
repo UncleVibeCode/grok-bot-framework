@@ -26,7 +26,7 @@ There are three kinds of repository. Keep their contents apart.
 | Repository | Holds | Does not hold |
 |------------|-------|---------------|
 | **Framework** (this repo) | Process rules (`AGENTS.md`, `FRAMEWORK.md`), the scaffold skill (`SKILL.md`), and templates | Any live team data: bot names, machines, paths, accounts, modules |
-| **Team repo** | The live team file set: roster, owner, writer machine, clone root, canonical forge and organization, publish-mirror identity, shared modules and their owners, AI provider for Intake, team-specific owner checkpoints, and a team changelog | Process rules (it points back to the framework) |
+| **Team repo** | The live team file set: roster, owner, writer machine, clone root, canonical forge and organization, publish-mirror identity, shared modules and their owners, AI provider for Intake, team-specific owner checkpoints, and a team changelog. It may also hold `TEAM_RULES.md`, the team's own rules | Process rules shared by every team (it points back to the framework) |
 | **Project repo** | Project-adapted `AGENTS.md`, `PROJECT_STATUS.md`, session briefs, specs, domain docs, code | Shared process or the roster (it points at both) |
 
 Where the team file set lives depends on how many projects share the bot team:
@@ -159,7 +159,7 @@ Confirmed decisions are written into the living status document automatically; D
 ## Canonical forge and publish mirror
 
 1. The canonical repo lives on the team’s canonical forge (for example, a self-hosted Forgejo).
-2. One always-on machine is the writer. It holds the clones Build works in under the clone root, and it holds the credential for the private forge. The team file names the machine and the clone root.
+2. One host computer (an always-on machine, or your laptop) is the writer. If the writer is a laptop, that laptop is the only writer. It holds the clones Build works in under the clone root, and it holds the credential for the private forge. The team file names the machine and the clone root.
 3. Pull before starting significant work. After finishing, Git Bridge merges and updates the canonical forge from that machine once Orchestrator has not held the work. Ordinary lands do not wait for a second yes from the owner.
 4. Avoid long-lived divergent local branches, and do not treat a laptop clone as a second pusher.
 

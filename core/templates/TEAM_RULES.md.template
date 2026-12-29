@@ -1,0 +1,14 @@
+# TEAM_RULES.md — [Team name]
+
+**Framework version:** [version from the framework's VERSION file]
+**Layer:** Team. See the framework's core/LAYERS.md.
+
+This file holds the rules this team chose for itself. It is more specific than the framework and a person's rules, and less specific than a project's FRAMEWORK_OVERRIDES.md. A safety rule (secrets, history, backups, access) may be tightened here but never loosened.
+
+TEAM.md stays the roster and values file. Keep team rules here, not in TEAM.md.
+
+## Rules
+
+| Date | Rule changed | Why |
+|------|--------------|-----|
+|      |              |     |
