@@ -1,4 +1,6 @@
-# Grok Build runtime
+# Grok Build runtime (Preview)
+
+**Preview.** This runtime is intended for people comfortable with a terminal. Unattended runs can stop without anyone seeing it. The scheduled Keeper is off by default and requires a passed self-test before it is turned on.
 
 Grok Build is the coding agent you run yourself, in a terminal, inside a repository on your computer. This folder holds what the framework does differently when you use Grok Build instead of, or alongside, Grok Bot. The shared core and profiles stay the same.
 
@@ -20,6 +22,7 @@ The [session gates](../../core/SESSION_GATES.md) are required in Grok Build. The
 
 - **Start:** the generated `AGENTS.md` tells every Grok Build session to run the start gate automatically on your first message, whether or not you say "Start a session." You can also say that phrase to run it again.
 - **Close:** you say "Close out this session." before leaving. If you seem to be wrapping up without closing, the assistant suggests it once. Simply exiting the terminal does not run the close gate, so run it first.
+- **Keeper health:** every start gate reads Keeper's local status file and report, and says plainly if Keeper failed, was cancelled, or has not run for more than twice its expected interval. See [Setting up the schedule](templates/KEEPER_SESSION.md#setting-up-the-schedule).
 - **Scheduled Keeper:** each headless run starts with the start gate and runs the close gate automatically at the end. Its questions go into `HANDOFF.md` and its report.
 
 ## What Grok Build reads

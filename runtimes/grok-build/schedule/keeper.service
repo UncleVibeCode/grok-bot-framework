@@ -1,4 +1,5 @@
 # ~/.config/systemd/user/keeper.service
+# Off by default. Use only after the person agrees and run-keeper.sh --self-test passes with the same settings.
 # Example systemd user service for the Grok Build Keeper. Edit the paths.
 
 [Unit]
@@ -7,4 +8,4 @@ Description=Grok Build Keeper session (framework upkeep)
 [Service]
 Type=oneshot
 Environment=KEEPER_DIR=%h/keeper
-ExecStart=%h/keeper/run-keeper.sh
+ExecStart=%h/keeper/run-keeper.sh --scheduled

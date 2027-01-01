@@ -1,6 +1,9 @@
 # ~/.config/systemd/user/keeper.timer
 # Example systemd user timer for the Grok Build Keeper.
 #
+# Off by default. Enable only after the person agrees and run-keeper.sh --self-test
+# passes with the same settings. If the self-test fails, leave this timer off.
+#
 # Enable with:
 #   systemctl --user daemon-reload
 #   systemctl --user enable --now keeper.timer

@@ -2,7 +2,7 @@
 
 > If you're an AI assistant and someone gave you this link, read [SETUP.md](SETUP.md) and follow it step by step, starting by introducing the framework to your person, before asking any questions.
 
-A framework for keeping work organized with a small team of Grok Bot bots, with Git as the permanent record. You can also run it with Grok Build directly in a repository; setup asks which runtime you use. See [Runtimes](runtimes/README.md).
+A framework for keeping work organized with a small team of Grok Bot bots, with Git as the permanent record. You can also run it with Grok Build directly in a repository; the Grok Build runtime is **Preview** and is intended for people comfortable with a terminal. Setup checks your technical comfort before offering that choice. See [Runtimes](runtimes/README.md).
 
 It works for any project, and you can keep adding projects that reuse your preferences.
 

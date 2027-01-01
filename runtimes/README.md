@@ -5,7 +5,9 @@ This framework runs in two ways. You pick one, or both, during setup (see [SETUP
 | Runtime | What it is | Folder |
 |---------|------------|--------|
 | **Grok Bot** | The multi-bot assistant app. You talk to a team of bots in chat, and they can message each other, run routines, and ask you with approval cards. This is the runtime the framework was first written for. | [grok-bot/](grok-bot/) |
-| **Grok Build** | The coding agent you run yourself in a terminal, in a repository on your computer. One agent works in each session, rules live in files, and scheduled jobs run as headless sessions from cron or systemd timers. | [grok-build/](grok-build/) |
+| **Grok Build (Preview)** | The coding agent you run yourself in a terminal, in a repository on your computer. One agent works in each session, rules live in files, and scheduled jobs run as headless sessions from cron or systemd timers. | [grok-build/](grok-build/) |
+
+**Preview:** Grok Build is a preview runtime. Unattended runs can stop without anyone seeing it, so its scheduled Keeper is off by default. See [SETUP.md](../SETUP.md#choose-the-runtime).
 
 Both runtimes share the same core: [core/PRINCIPLES.md](../core/PRINCIPLES.md), [core/LAYERS.md](../core/LAYERS.md), [core/SESSION_GATES.md](../core/SESSION_GATES.md), the profiles, and the local read-only framework copy. Only the parts that really differ live here.
 

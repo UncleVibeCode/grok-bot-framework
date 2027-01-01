@@ -15,12 +15,28 @@ In Grok Build, there are no bot-to-bot handoffs. Separate sessions cannot tell e
 Suggested user phrase: **"Start a session."**
 
 1. Read `HANDOFF.md`, plus the status files: `PROJECT_STATUS.md` for software, `CHANGELOG.md` and any draft awaiting review for documents. Also read the rule layers that apply. If the handoff is on a work branch, check the local branches for the most recently changed `HANDOFF.md` (for example, `git branch --list --sort=-committerdate` lists local branches from newest, and `git show <branch>:HANDOFF.md` reads one), and read any newer handoff there without switching branches or changing files. Name the branch the work is on.
-2. Check the working tree with `git status`.
+2. Check the working tree with `git status`, and run the [Keeper health check](#keeper-health-check) if this project uses the Grok Build Keeper.
 3. Tell the person where things stand and what is next, including open questions and decisions needed.
 4. Flag uncommitted leftovers or a dirty tree, which may mean the previous session did not close properly. Ask what to do with them before changing them. Never discard or overwrite them.
 5. If this is the first session and `HANDOFF.md` is new or missing, say so and use the status files. Create `HANDOFF.md` at the next close.
 
 The start gate only reads. It does not change files.
+
+## Keeper health check
+
+Every start gate, including every "Start a session.", checks Keeper if the project uses the Grok Build Keeper. If no Grok Build Keeper is configured, skip this check; existing Grok Bot setups do not need to change.
+
+1. Read the local Keeper status file named in `AGENTS.md`, normally `~/keeper/LAST_RUN.json`, and the last Keeper report. If `AGENTS.md` does not name them, look for `keeper/LAST_RUN.json` in the project, then `~/keeper/LAST_RUN.json`. Use the Read tool.
+2. Tell the person plainly, before starting other work, if:
+   - `result` is `failed`, `is_error` is `true`, or `exit_code` is not 0: "The last Keeper run failed," followed by the time and the recorded reason.
+   - `result` is `cancelled`: "The last Keeper run was cancelled," followed by the time and the recorded reason.
+   - The status says Keeper started but has not recorded a finished result: it may still be running or it stopped unexpectedly. Warn about it.
+   - The status file is missing, unreadable, or has an unknown result or time while the scheduled Keeper is on: say that Keeper's health could not be confirmed.
+   - The scheduled Keeper is on and the last run is older than twice its expected interval. The default is weekly, so warn after more than **14 days**. Use the schedule recorded in `AGENTS.md` or `expected_interval_days` in the status file, and compare with the current time using `date`. For a manually run Keeper, or when the schedule is off, do not warn only because the last run is old.
+   - The report says Keeper stopped, was blocked, or left the repository not safe to close. Report that problem even if the status file says `ok`, noting when each file was written.
+3. If the scheduled Keeper is off and there is no status file, say nothing about Keeper health, or mention it briefly only if relevant.
+
+The start gate only reads these files. Do not rerun Keeper, enable a timer, or edit or commit the status file to clear a warning. A Keeper run checking its own start sees the status it wrote when that same run started; it can ignore that marker for the current run and still report problems recorded in the previous report.
 
 ## Close gate
 

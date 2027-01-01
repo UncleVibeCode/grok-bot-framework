@@ -1,4 +1,6 @@
-# How it works with Grok Build
+# How it works with Grok Build (Preview)
+
+**Preview.** Explain that the Grok Build runtime is still a preview, and that unattended runs can stop without anyone seeing it.
 
 **Runtime:** Grok Build · **Framework version:** 1.4.0 (draft)
 
@@ -22,7 +24,7 @@ Each new session starts by reading the note the last session saved, called `HAND
 
 You decide the goals, approve big or risky changes, and say yes before anything is shared or updated. You also choose how much the assistant may do without asking, through its permission settings.
 
-Some jobs can run on a schedule, like a weekly check for framework updates. That scheduled helper is called Keeper. It runs only while your computer is on, and it can't ask you questions while it runs, so it writes down anything that needs you and stops.
+Some jobs can optionally run on a schedule, like a weekly check for framework updates. That scheduled helper is called Keeper. It is off unless you turn it on, and it has to pass a short test first. When you start a session, the assistant checks whether Keeper's last run failed or was cancelled, or whether Keeper has missed its schedule. It runs only while your computer is on, and it can't ask you questions while it runs, so it writes down anything that needs you and stops.
 
 Updates to this framework don't happen by themselves. Keeper checks once a week. If there is a new version, it tells you in a few lines what changed and waits for your yes.
 
@@ -34,7 +36,7 @@ Updates to this framework don't happen by themselves. Keeper checks once a week.
 - **Grok Build sessions.** One agent per session. A session can start subagents, which are helper sessions with their own context that report back to it. Subagents suit side tasks like exploring or drafting a plan. For separate roles with separate responsibility, such as Design and Build, use separate sessions, so one role's review is not done by the same session that did the work.
 - **Roles as instructions, not separate bots.** A session takes a role by reading that role's instructions: for example "you are Design for this session". The roles and their ownership stay as the software profile describes them.
 - **Keeper.** A scheduled headless Grok Build session that looks after the repositories: commits handed to it, the personal-info scan, the weekly update check, and backup checks.
-- **Schedules.** cron or a systemd timer starts Keeper and other jobs as headless runs (`grok -p`).
+- **Schedules.** cron or a systemd timer starts Keeper and other jobs as headless runs (`grok -p`). Scheduled Keeper is off by default until the person turns it on and `run-keeper.sh --self-test` passes.
 - **Permission modes and rules.** They decide what a session may do without asking.
 
 **Where things live**
@@ -44,6 +46,7 @@ Updates to this framework don't happen by themselves. Keeper checks once a week.
 - **`AGENTS.md`** in each repository, which Grok Build loads automatically. It points to the framework copy, the rule layers, and the runtime notes in this folder.
 - **Rule layers:** the framework core and profile, `PERSON_RULES.md`, `TEAM_RULES.md`, the project's `FRAMEWORK_OVERRIDES.md`, then a single instruction from you for the current task.
 - **Project status:** `PROJECT_STATUS.md` for software, `CHANGELOG.md` for documents. These files replace bot memory. Grok Build also has its own cross-session memory, but it is not the record; anything that must last goes into the repository.
+- **Keeper health status:** `LAST_RUN.json`, by default in `~/keeper` outside the repositories. The Keeper report is at the location named in `AGENTS.md`. Neither the status file nor its self-test files are committed.
 - **Skills** in `.grok/skills/`, and project settings in `.grok/config.toml`.
 - **Handoffs and questions** in the committed `HANDOFF.md` at the root of each project, with details in session briefs, extra handoff files, issues, or pull request comments on your forge.
 
@@ -62,7 +65,7 @@ For documents, significant changes go to a draft first and wait for your approva
 
 The [session gates](../../core/SESSION_GATES.md) are required.
 
-- **Start gate:** triggered automatically on the first message of a session, because `AGENTS.md` requires it, or whenever you say "Start a session." It reads the latest `HANDOFF.md`, including one on a work branch, and the status files. It says where things stand and flags uncommitted leftovers.
+- **Start gate:** triggered automatically on the first message of a session, because `AGENTS.md` requires it, or whenever you say "Start a session." It reads the latest `HANDOFF.md`, including one on a work branch, and the status files. It says where things stand and flags uncommitted leftovers. It also reads the last Keeper status and report, and warns if Keeper failed, was cancelled, or has not run for more than twice its expected interval (14 days for the default weekly schedule).
 - **Close gate:** triggered when you say "Close out this session." The assistant suggests it if you seem to be wrapping up. Exiting Grok Build does not run it by itself. The assistant confirms deliverables, runs checks, commits everything to a work branch, updates and commits `HANDOFF.md`, and says whether it is safe to close or what is blocking.
 - **Scheduled runs:** Keeper runs the start gate at the beginning and the close gate at the end of every run, without being asked, and puts its questions in `HANDOFF.md` and its report.
 

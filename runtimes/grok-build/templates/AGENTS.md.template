@@ -1,6 +1,6 @@
 # AGENTS.md — [Project name]
 
-**Framework version:** [version from the framework's VERSION file] · **Profile:** [software-project | document-records] · **Runtime:** Grok Build · This file belongs to this project. Later framework updates are reviewed through the framework CHANGELOG and never overwrite it. Project tweaks go in `FRAMEWORK_OVERRIDES.md`.
+**Framework version:** [version from the framework's VERSION file] · **Profile:** [software-project | document-records] · **Runtime:** Grok Build (Preview) · This file belongs to this project. Later framework updates are reviewed through the framework CHANGELOG and never overwrite it. Project tweaks go in `FRAMEWORK_OVERRIDES.md`.
 
 Grok Build reads this file automatically at the start of every session in this repository.
 
@@ -23,7 +23,13 @@ Run the start gate from `core/SESSION_GATES.md` automatically on the owner's fir
 2. Read this file and the layers above.
 3. Check [open issues or extra handoff files named by the project] for work or questions left by an earlier session or by the scheduled Keeper run.
 4. Tell the owner where things stand and what is next. Check `git status` and flag uncommitted leftovers or a dirty tree from a session that did not close properly. Do not discard or overwrite them.
-5. Confirm the session goal with the owner before making changes, unless the owner already stated it.
+5. Check Keeper health every time, including whenever the owner says "Start a session." Read the Keeper status file and the Keeper report listed below.
+   - Keeper status file: [absolute path to LAST_RUN.json, normally ~/keeper/LAST_RUN.json]
+   - Keeper report: [absolute path to Keeper report]
+   - Scheduled Keeper: [off | weekly | other schedule and interval in days]
+
+   Say plainly if the last run failed or was cancelled, with its time and reason. Also warn if the scheduled Keeper is on and its status is missing or unreadable, or if its last run is more than twice the expected interval old: for the default weekly schedule, more than 14 days. Use the current time from `date`. Do not warn about age when the schedule is off. Report problems in the Keeper report too. This check only reads; do not rerun Keeper or change or commit its status file.
+6. Confirm the session goal with the owner before making changes, unless the owner already stated it.
 
 ## Session gates
 
@@ -67,6 +73,7 @@ If this session is a headless run (`grok -p`), nobody can answer a question. Do 
 - Commit with a plain-English message: what changed, why, and where it came from.
 - The writer for this repository is [Keeper | the role named in the team file]. Other sessions hand changes to the writer unless the project says otherwise.
 - Run the personal-info scan before every push to anywhere shared or public.
+- Never stage or commit Keeper's local status files (`LAST_RUN.json`, `SELF_TEST.json`, `SELF_TEST.md`, `SELF_TEST_INPUT.txt`).
 
 ## Explaining how this works
 

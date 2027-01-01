@@ -8,7 +8,7 @@ Projects record the framework version their files came from. To pick up a later 
 
 ### What's new
 
-- Added a runtime choice. The framework now supports **Grok Bot**, the multi-bot assistant app it was written for, and **Grok Build**, the coding agent run directly in a repository. It is one repository and one release line, not a separate branch.
+- Added a runtime choice. The framework now supports **Grok Bot**, the multi-bot assistant app it was written for, and **Grok Build**, the coding agent run directly in a repository (Preview). It is one repository and one release line, not a separate branch.
 - `SETUP.md` asks early, after the technical-comfort questions, "Will you use Grok Bot, Grok Build, or both?" The answer is recorded as a Runtime line in `PERSON_RULES.md`. If no runtime is chosen, it is Grok Bot.
 - Added `runtimes/README.md`, `runtimes/grok-bot/`, and `runtimes/grok-build/`. The shared core, layers, and profiles stay common; only what differs lives in `runtimes/`.
 - Added a plain-language `HOW_IT_WORKS.md` for each runtime, with a simple version, a more detailed version, and an optional diagram. The assistant explains from it in its own words, pitched to the person's technical comfort. Once the runtime is chosen, setup offers "Want me to walk you through how this is set up?" instead of explaining unasked, offers again if the person seems unsure, and answers "how does this work?" at any time.
@@ -20,6 +20,12 @@ Projects record the framework version their files came from. To pick up a later 
 - Added `core/SESSION_GATES.md`, shared by both runtimes. "Start a session." reads the previous handoff and status files and flags unsaved leftovers. "Close out this session." confirms deliverables, runs checks, commits work to a branch, updates a committed `HANDOFF.md`, and reports whether it is safe to close. The gates are required in Grok Build and recommended in Grok Bot.
 - Added `core/templates/HANDOFF.md.template`. Setup now creates `HANDOFF.md` for Grok Build, offers it for Grok Bot, tells the person the two phrases, and offers to explain them.
 - Added the session gates to both runtime descriptions, the `AGENTS.md` templates, the document rules template, and both Keeper templates. The scheduled headless Keeper runs the close gate at the end of every run and writes its questions to `HANDOFF.md` and its report. `run-keeper.sh` checks afterwards that the work is committed.
+
+### Preview safeguards for Grok Build
+
+- Marked the Grok Build runtime as **Preview**. Setup offers it only to people comfortable with a terminal or more experienced; everyone else is advised to use Grok Bot because unattended runs can stop without anyone seeing it. A person who still chooses Grok Build can do so with the scheduled Keeper off.
+- Made the scheduled Grok Build Keeper off by default. Turning it on requires the person's yes and a passed `run-keeper.sh --self-test`, which checks permissions, a clean exit, `is_error: false`, and report writing. The cron and systemd examples refuse to run without a passed self-test.
+- Added the local Keeper status file `LAST_RUN.json`, written for successful, failed, and cancelled runs and kept outside repositories or ignored. Every start gate reads it and the Keeper report, and warns about a failed, cancelled, or overdue Keeper run.
 
 ### Fixed after testing with Grok Build 2.0.31
 

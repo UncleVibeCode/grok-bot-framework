@@ -1,4 +1,5 @@
-# Example cron entry for the Grok Build Keeper. Edit the paths.
+# Example cron entry for the Grok Build Keeper (Preview). Edit the paths.
+# Scheduled Keeper is off by default. Install only after the person agrees and run-keeper.sh --self-test passes with the same settings.
 # Install with: crontab -e
 #
 # Weekly, Monday 04:30 local time. cron uses the computer's local time.
@@ -12,4 +13,4 @@
 SHELL=/bin/bash
 PATH=/usr/local/bin:/usr/bin:/bin
 
-30 4 * * 1  KEEPER_DIR="$HOME/keeper" "$HOME/keeper/run-keeper.sh" >> "$HOME/keeper/logs/cron.log" 2>&1
+30 4 * * 1  KEEPER_DIR="$HOME/keeper" "$HOME/keeper/run-keeper.sh" --scheduled >> "$HOME/keeper/logs/cron.log" 2>&1

@@ -58,12 +58,41 @@ How to talk to me:
 
 ## Setting up the schedule
 
+The scheduled Keeper is **off by default**. Do not install cron jobs or enable systemd timers unless the person explicitly asks. If a less-technical person chose Grok Build after being advised to use Grok Bot, leave the scheduled Keeper off.
+
 1. Put the filled-in instructions and the starter prompt ([keeper-prompt.md](keeper-prompt.md)) where the schedule can read them.
-2. Copy [../schedule/run-keeper.sh](../schedule/run-keeper.sh) next to them and edit the paths at the top.
-3. Pick the schedule for the host:
+2. Copy [../schedule/run-keeper.sh](../schedule/run-keeper.sh) next to them and edit the paths at the top. Set `WORK_DIR` to the project repository, and set `STATUS_FILE` if the default does not fit.
+3. Run the self-test once, using the same environment and paths the schedule will use:
+
+   ```bash
+   ~/keeper/run-keeper.sh --self-test
+   ```
+
+   Replace this with the script's actual location. The self-test needs `jq`. It uses the same permissions as a normal Keeper run to read a test file, run `git status --short` and `git log -1 --format=%H`, and write `SELF_TEST.md` beside the status file. It does not run the full Keeper duties or change the repository. It passes only if Grok Build exits cleanly, `is_error` is `false`, the report contains the expected read and Git results, and the repository is unchanged.
+4. If the self-test fails, leave the timer off. Tell the person plainly what failed, using the message printed by the script and `SELF_TEST.json`. Fix the cause and run the self-test again before turning anything on.
+5. Only after the self-test passes, and the person still wants the schedule, pick the schedule for the host:
    - **Always-on Linux host:** the systemd user timer in [../schedule/keeper.timer](../schedule/keeper.timer).
    - **Solo laptop:** the cron entry in [../schedule/keeper.cron](../schedule/keeper.cron), or the same systemd timer if the laptop uses systemd. A missed run happens once after wake.
    - **macOS laptop:** cron works. A launchd agent is an alternative; it is **unverified** here.
-4. Run it once by hand and read the report before trusting the schedule.
+6. Record the schedule and the status and report paths in the project's `AGENTS.md` and in `PERSON_RULES.md`. If the schedule is not weekly, set `KEEPER_INTERVAL_DAYS` to the number of days between runs.
 
-Set up the schedule only if the person says yes, as SETUP.md already says for the weekly update check.
+The cron and systemd examples use `--scheduled`, which refuses to run Keeper unless the latest self-test passed. Run the self-test again after changing Keeper's permissions, paths, or script. The self-test itself never enables or disables a timer.
+
+## Keeper status file
+
+Every run of `run-keeper.sh`, including a self-test, writes `STATUS_FILE`, by default `$KEEPER_DIR/LAST_RUN.json` (`~/keeper/LAST_RUN.json`). Self-tests also write `SELF_TEST.json`, `SELF_TEST.md`, and `SELF_TEST_INPUT.txt` in the same folder.
+
+The status file records `time`, `mode`, `result` (`ok`, `failed`, or `cancelled`), `is_error`, `exit_code` (the wrapper's exit code), `grok_exit_code`, a short `reason`, and `expected_interval_days`. The wrapper writes a failed status when it starts and replaces it when it finishes, including after an error, a cancelled Grok Build run, a dirty-tree close check, or an interrupt or termination signal. If the process is forcibly killed or the computer loses power, the starting status remains as a failure.
+
+Keep these files **outside every repository**, which matches the default `$HOME/keeper` folder. If you keep Keeper inside a project, set `STATUS_FILE` to an outside folder, or ignore all four files in that repository's `.gitignore`:
+
+```gitignore
+/keeper/LAST_RUN.json
+/keeper/SELF_TEST.json
+/keeper/SELF_TEST.md
+/keeper/SELF_TEST_INPUT.txt
+```
+
+As a safeguard, the wrapper adds any unignored status file inside a repository to that repository's local `.git/info/exclude`, and refuses to overwrite a status file that Git already tracks. The wrapper never stages or commits anything, whether the repository is clean or dirty. Never commit these status files. If Keeper maintains projects for different people or on different schedules, give each Keeper its own status folder.
+
+If another Keeper run holds the lock, a skipped run does not overwrite the active run's status. A self-test skipped for that reason exits with an error.

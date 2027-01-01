@@ -52,19 +52,24 @@ When Step 1 asks where the bots run and where history lives, offer the default t
 
 ### Choose the runtime
 
-After the technical-comfort questions, and before Step 1, ask: "Will you use Grok Bot, Grok Build, or both?"
+The Grok Build runtime is **Preview**. Use the answer to "Have you used Git, GitHub or a terminal before?" and the technical-comfort assessment to decide what to offer.
+
+- **Comfortable with a terminal or higher:** a developer, or someone with some experience who is comfortable using a terminal. Ask: "Will you use Grok Bot, Grok Build (Preview), or both?"
+- **Everyone else**, including when terminal comfort is unclear: recommend Grok Bot and say, in one plain sentence: "I recommend Grok Bot because Grok Build can run jobs while nobody is watching, and those jobs can stop without anyone seeing it." Do not present Grok Build as an equal option.
+- If a person in that second group still insists on Grok Build, allow it. Keep the scheduled Keeper **off**, and record `Scheduled Keeper: off` in their `PERSON_RULES.md` and generated `AGENTS.md`. Do not install a cron job or systemd timer for them. Tell them that Keeper can still be run by hand.
+- If the person is starting setup from inside Grok Build and is not comfortable with a terminal, still recommend Grok Bot with the same explanation. If they insist on continuing in Grok Build, continue with the scheduled Keeper off.
 
 Explain the choice briefly, at the person's technical comfort level:
 
 - **Grok Bot:** the assistant app where you talk to one or more bots in chat. The bots can message each other, run routines, and ask you with approval cards. This is the runtime this framework was written for.
-- **Grok Build:** the coding agent you run yourself in a terminal, inside a project folder on your computer. Rules live in files, and scheduled jobs run from cron or systemd timers.
+- **Grok Build (Preview):** the coding agent you run yourself in a terminal, inside a project folder on your computer. Rules live in files, and scheduled jobs run from cron or systemd timers.
 - **Both:** the same projects and files, used from Grok Bot and from Grok Build.
 
-If the person is unsure, say which one they are talking to right now, and suggest that one. For someone new to this who has no preference, Grok Bot is usually the easier start. Let the person choose.
+If the person was offered the choice and is unsure, say which one they are talking to right now, and suggest that one. Let the person choose.
 
 If the person does not choose, or is already using this framework with Grok Bot, the runtime is **Grok Bot**, and setup continues exactly as it did before.
 
-Record the choice as a **Runtime** line in their `PERSON_RULES.md`: `Grok Bot`, `Grok Build`, or `Both`. Step 4 creates that file if it does not exist yet; until then, remember the choice.
+Record the choice as a **Runtime** line in their `PERSON_RULES.md`: `Grok Bot`, `Grok Build`, or `Both`. For Grok Build or both, also record `Scheduled Keeper: off`, unless the person later turns it on as described in Step 5. Step 4 creates that file if it does not exist yet; until then, remember the choice.
 
 Then read the runtime notes:
 
@@ -192,8 +197,9 @@ Generate files **into the person's own repository**, never into the framework co
 **Session gates:** for Grok Build or both, create `HANDOFF.md` in each project repository from `core/templates/HANDOFF.md.template`. For Grok Bot only, the gates are recommended practice: offer to create `HANDOFF.md`, and create it if the person says yes. Do not overwrite an existing `HANDOFF.md`.
 
 **Grok Build runtime** (only if the person chose Grok Build or both):
-- Start the repository's `AGENTS.md` from `runtimes/grok-build/templates/AGENTS.md.template`, or, if the profile already generated an `AGENTS.md`, add that template's sections "Where the rules come from", "Session gates", "Stop and ask the owner", "Headless and scheduled runs", and "Explaining how this works" to it. Grok Build reads `AGENTS.md` automatically.
-- If Keeper is chosen, fill in `runtimes/grok-build/templates/KEEPER_SESSION.md` and its starter prompt, and offer the schedule from `runtimes/grok-build/schedule/`. Do not install a schedule without a yes.
+- Start the repository's `AGENTS.md` from `runtimes/grok-build/templates/AGENTS.md.template`, or, if the profile already generated an `AGENTS.md`, add that template's sections "Where the rules come from", "Start of every session", "Session gates", "Stop and ask the owner", "Headless and scheduled runs", and "Explaining how this works" to it. Grok Build reads `AGENTS.md` automatically.
+- Leave the Grok Build scheduled Keeper **off by default**. Fill in the Keeper status and report paths in `AGENTS.md`, even if the schedule is off. Put Keeper's local state outside the project repositories, normally `~/keeper/LAST_RUN.json`. If Keeper's files must live inside a repository, use an ignored path as described in `runtimes/grok-build/templates/KEEPER_SESSION.md`.
+- If Keeper is chosen, fill in `runtimes/grok-build/templates/KEEPER_SESSION.md` and its starter prompt. You can offer the schedule from `runtimes/grok-build/schedule/` to someone comfortable with a terminal, but do not install one without a yes and a passed self-test (Step 5).
 - For **both**, keep the Grok Bot files as they are and add the Grok Build pieces beside them. Name one writer for each repository.
 
 Every generated file records the framework version it came from (the `VERSION` of the local copy) and the profile used. Generated files belong to the project. Later framework updates never overwrite them.
@@ -263,6 +269,10 @@ Starter instructions: Follow core/PRINCIPLES.md, core/LAYERS.md, the pinned prof
 
 Offer to set up the weekly update check below as a routine or scheduled task for the person's bot, or, for Grok Build, as part of the scheduled Keeper run. Set it up only if they say yes.
 
+**Grok Build (Preview): the scheduled Keeper is off by default.** Only turn it on if the person explicitly asks for it and was comfortable with a terminal. If a less-technical person insisted on Grok Build during setup, leave the scheduled Keeper off and suggest that they run Keeper by hand when needed; check for updates in a session instead.
+
+Before turning it on, run `run-keeper.sh --self-test` once with the same paths and settings the schedule will use. It uses the same permissions as a normal run and checks reading, shell commands, report writing, a clean exit, and `is_error: false`, without changing the repository. Enable the timer only if it prints "Self-test passed." If anything fails, leave the timer off and tell the person plainly which check failed and what to fix. See [Setting up the schedule](runtimes/grok-build/templates/KEEPER_SESSION.md#setting-up-the-schedule). After enabling it, record the schedule in `PERSON_RULES.md` and `AGENTS.md`.
+
 ### Step 6: Share what works
 
 Explain this option to the person. Sharing is optional.
@@ -290,7 +300,7 @@ When the person says "Set up a new project with the framework", or otherwise ask
 
 1. Skip the technical-comfort and host and storage questions you already know the answers to.
 2. Reuse the existing `PERSON_RULES.md` and `TEAM_RULES.md`. Do not create new copies or overwrite them.
-3. Ask only what the new project is and who needs to see it, one question at a time. Keep the runtime already recorded, unless the person asks to change it.
+3. Ask only what the new project is and who needs to see it, one question at a time. Keep the runtime already recorded, unless the person asks to change it. If they ask to switch to Grok Build (Preview), follow [Choose the runtime](#choose-the-runtime). Keep any existing scheduled-Keeper restriction.
 4. Pick the matching profile: `software-project`, `document-records`, or both. Read `core/PRINCIPLES.md`, `core/LAYERS.md`, and that profile, as in Step 3.
 5. Create the new repository where the person's other projects live, and generate its files as in Step 4, using the framework version currently pinned. Do not update the framework copy as part of this.
 6. If there is a team roster (`TEAM.md`), add the new project to it.
