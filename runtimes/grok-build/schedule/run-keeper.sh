@@ -57,7 +57,11 @@ prompt="$(cat "$KEEPER_DIR/keeper-prompt.md")"
   --deny 'Bash(git rebase*)' \
   --deny 'Bash(git reset*)' \
   --deny 'Bash(git clean*)' \
-  --deny 'Bash(git checkout*)' \
+  --deny 'Bash(git checkout --*)' \
+  --deny 'Bash(git checkout .*)' \
+  --deny 'Bash(git restore*)' \
+  --deny 'Bash(git branch -f*)' \
+  --deny 'Bash(git branch -M*)' \
   --deny 'Bash(git branch -d*)' \
   --deny 'Bash(git branch -D*)' \
   --deny 'Bash(rm *)' \

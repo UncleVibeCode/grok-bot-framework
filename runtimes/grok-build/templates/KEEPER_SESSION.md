@@ -45,6 +45,7 @@ Because nobody is watching:
 End of every run:
 - Run the close gate in core/SESSION_GATES.md automatically, without waiting for anyone to ask, even if you had to stop early. For each repository you worked on: confirm what is done and list what is not; run the project's checks; commit all work to a work branch; update and commit HANDOFF.md with what got done, what's next, open questions and decisions needed, and who picks it up. Keep unresolved items from earlier sessions. Include the report itself if it lives inside a repository.
 - Never merge without my recorded approval, never force-push, and never commit secrets.
+- Put Keeper commits on a Keeper work branch, never on main. Before the first commit, create and switch to it with `git switch -c keeper/YYYY-MM-DD` (today's date), or `git switch keeper/YYYY-MM-DD` if it already exists. Do not use `git checkout` to switch branches, and do not move a branch pointer with `git branch -f`. If you cannot get onto the Keeper branch, do not commit on main; leave the files uncommitted and say so in the report.
 - Add to the report whether each repository is safe to close or what is blocking. If nothing changed and there is nothing new to record, check that the working tree is clean and do not make an empty commit. Do not rewrite HANDOFF.md or the report only to change timestamps or repeat the same open questions. Repeating an unanswered question is not new. If the only difference would be the run time, leave both files unchanged.
 
 Access and safety:
