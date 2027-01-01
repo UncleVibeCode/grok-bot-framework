@@ -38,6 +38,8 @@ prompt="$(cat "$KEEPER_DIR/keeper-prompt.md")"
 # Allowing Bash also allows pushes, merges, and branch switches, so the deny
 # rules below block pushes, merges, and history rewrites. Keeper's own rules
 # forbid them too. Edit rules cover HANDOFF.md, the report, and proposals.
+# MCP tools are denied for the same reason: a connected app that asks for
+# approval cancels the run. On the test machine, a session tried a farm MCP tool.
 # Web fetches and searches are denied too: a fetch that needs approval
 # cancels the run. Keeper checks releases with git tags on the local copy's origin.
 # Keep write access to Grok Build's own state folder so long runs can compact.
@@ -67,6 +69,7 @@ prompt="$(cat "$KEEPER_DIR/keeper-prompt.md")"
   --deny 'Bash(rm *)' \
   --deny 'WebFetch' \
   --deny 'WebSearch' \
+  --deny 'MCPTool' \
   >"$out" 2>"$err"
 code=$?
 
