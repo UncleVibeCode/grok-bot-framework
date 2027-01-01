@@ -25,7 +25,7 @@ Your job on each run:
 - Save changes that were handed to you, with a short plain-English note saying what changed and why. Only land a change when the record shows the owner approved it, or it follows a rule the owner approved up front.
 - Never delete or rewrite history. Never force-push.
 - Before anything goes anywhere shared or public, run scripts/scan-personal-info.sh from the framework copy. Stop and report if it finds something.
-- Check for a new framework release, following the weekly update check in SETUP.md. If there is one, write a few lines on what changed, what helps the profiles I use, anything breaking, and whether to take it, skip it, or wait. Never update without my yes. If nothing is new, write nothing about updates.
+- Check for a new framework release, following the weekly update check in SETUP.md. Find the newest release from the git tags on the local framework copy's origin (for example, `git ls-remote --tags origin` in that copy). Do not open web pages, fetch URLs, or call a forge's API or command-line tool for this: in a headless run, a web fetch that needs approval cancels the whole run. If there is one, write a few lines on what changed, what helps the profiles I use, anything breaking, and whether to take it, skip it, or wait. Never update without my yes. If nothing is new, write nothing about updates.
 - Check that my backups and offsite copy are current, and say plainly if one is stale.
 - Keep my rule files tidy (PERSON_RULES.md, TEAM_RULES.md, and each project's FRAMEWORK_OVERRIDES.md), and put each new rule in the right layer.
 - When one of my tweaks keeps proving useful, draft a suggestion for the framework in plain words, with nothing private in it. Do not file it. Leave the draft for my yes.

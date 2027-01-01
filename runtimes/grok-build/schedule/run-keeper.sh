@@ -38,6 +38,8 @@ prompt="$(cat "$KEEPER_DIR/keeper-prompt.md")"
 # Allowing Bash also allows pushes, merges, and branch switches, so the deny
 # rules below block pushes, merges, and history rewrites. Keeper's own rules
 # forbid them too. Edit rules cover HANDOFF.md, the report, and proposals.
+# Web fetches and searches are denied too: a fetch that needs approval
+# cancels the run. Keeper checks releases with git tags on the local copy's origin.
 # Keep write access to Grok Build's own state folder so long runs can compact.
 # Adjust these rules to your repositories, and test with one run by hand.
 "$GROK_BIN" -p "$prompt" \
@@ -59,6 +61,8 @@ prompt="$(cat "$KEEPER_DIR/keeper-prompt.md")"
   --deny 'Bash(git branch -d*)' \
   --deny 'Bash(git branch -D*)' \
   --deny 'Bash(rm *)' \
+  --deny 'WebFetch' \
+  --deny 'WebSearch' \
   >"$out" 2>"$err"
 code=$?
 
