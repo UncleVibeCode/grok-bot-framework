@@ -19,6 +19,12 @@ The setup bot records this line before Step 1 of SETUP.md, from one or two frien
 
 The person can change the level at any time, for example by saying "explain more" or "less detail". The bot then updates this line.
 
+## Runtime
+
+**Runtime:** [Grok Bot | Grok Build | Both]
+
+The setup bot records this line when it asks which runtime the person uses. If it is not recorded, the runtime is Grok Bot. See the framework's runtimes/README.md.
+
 ## Rules
 
 | Date | Rule changed | Why |

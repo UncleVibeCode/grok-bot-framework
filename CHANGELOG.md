@@ -4,6 +4,31 @@ All notable changes to this framework. Versions follow semantic versioning, and 
 
 Projects record the framework version their files came from. To pick up a later release, read the entries between your version and the new one, and decide which changes to adopt. Framework updates never overwrite a project's own files.
 
+## 1.4.0 — draft, not released
+
+### What's new
+
+- Added a runtime choice. The framework now supports **Grok Bot**, the multi-bot assistant app it was written for, and **Grok Build**, the coding agent run directly in a repository. It is one repository and one release line, not a separate branch.
+- `SETUP.md` asks early, after the technical-comfort questions, "Will you use Grok Bot, Grok Build, or both?" The answer is recorded as a Runtime line in `PERSON_RULES.md`. If no runtime is chosen, it is Grok Bot.
+- Added `runtimes/README.md`, `runtimes/grok-bot/`, and `runtimes/grok-build/`. The shared core, layers, and profiles stay common; only what differs lives in `runtimes/`.
+- Added a plain-language `HOW_IT_WORKS.md` for each runtime, with a simple version, a more detailed version, and an optional diagram. The assistant explains from it in its own words, pitched to the person's technical comfort. Once the runtime is chosen, setup offers "Want me to walk you through how this is set up?" instead of explaining unasked, offers again if the person seems unsure, and answers "how does this work?" at any time.
+- Added Grok Build notes: `MAPPING.md` maps each framework concept to its Grok Build form with links to the Grok Build docs, and `LIMITS.md` says plainly what Grok Build cannot do that Grok Bot can.
+- Added Grok Build templates: an `AGENTS.md` template with stop-and-ask rules and the explanation offer, a Keeper template for a scheduled headless session, and its starter prompt.
+- Added schedule examples for the Grok Build Keeper: a wrapper script that checks the JSON result, a cron entry, and a systemd user service and timer.
+- Added an optional Runtime section to the `PERSON_RULES.md` template, and an explanation line to the Keeper bot template.
+- Mentioned the runtime choice in `README.md`.
+
+### Upgrading
+
+- Existing Grok Bot setups need no changes. Grok Bot stays the default runtime, and no existing file is rewritten.
+- To adopt it, move the local framework copy to this tagged release after reading these notes, as usual. Your projects pick up the new `runtimes/` folder only if they choose to.
+- Existing `PERSON_RULES.md` files do not need a Runtime line. Without one, the runtime is Grok Bot.
+- People who want Grok Build can say so during setup, or later, and generate the Grok Build files beside their existing ones.
+
+### Breaking changes
+
+- None.
+
 ## 1.3.1 — 2026-12-29
 
 Non-breaking.

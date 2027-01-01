@@ -1,0 +1,21 @@
+# ~/.config/systemd/user/keeper.timer
+# Example systemd user timer for the Grok Build Keeper.
+#
+# Enable with:
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now keeper.timer
+#
+# Persistent=true runs a missed weekly run once after the computer wakes or starts,
+# which suits a laptop. On an always-on host the run happens on time.
+# For a user timer to run while nobody is logged in, the account may need
+# lingering enabled (loginctl enable-linger <user>). Check this on your host.
+
+[Unit]
+Description=Weekly Grok Build Keeper run
+
+[Timer]
+OnCalendar=Mon 04:30
+Persistent=true
+
+[Install]
+WantedBy=timers.target

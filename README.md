@@ -2,7 +2,7 @@
 
 > If you're an AI assistant and someone gave you this link, read [SETUP.md](SETUP.md) and follow it step by step, starting by introducing the framework to your person, before asking any questions.
 
-A framework for keeping work organized with a small team of Grok Bot bots, with Git as the permanent record.
+A framework for keeping work organized with a small team of Grok Bot bots, with Git as the permanent record. You can also run it with Grok Build directly in a repository; setup asks which runtime you use. See [Runtimes](runtimes/README.md).
 
 It works for any project, and you can keep adding projects that reuse your preferences.
 
@@ -50,7 +50,8 @@ Did a tweak work well for you? Found a problem or have a question? Anyone can su
 | `core/templates/OVERRIDES.md.template` | The small overrides file each project keeps for its own tweaks. |
 | `profiles/software-project/` | The software team framework: roles, workflow rules, scaffold skill, and templates. |
 | `profiles/document-records/` | The file-history guide, plus templates for the folder layout, change log, bot rules, and README. |
-| `SETUP.md` | A prompt you give your Grok bot. It makes a local copy, asks a few questions, and generates your project's files. |
+| `SETUP.md` | A prompt you give your Grok bot, or to Grok Build. It makes a local copy, asks a few questions, and generates your project's files. |
+| `runtimes/` | What differs between the Grok Bot and Grok Build runtimes, including a plain-language `HOW_IT_WORKS.md` for each, which your assistant explains in its own words when you want. |
 | `VERSION` | The framework version. |
 | `CHANGELOG.md` | What changed in each release. |
 | `scripts/scan-personal-info.sh` | Checks the repository for personal details or secrets. Meant to run before anything is published. |

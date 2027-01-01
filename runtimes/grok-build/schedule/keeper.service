@@ -1,0 +1,10 @@
+# ~/.config/systemd/user/keeper.service
+# Example systemd user service for the Grok Build Keeper. Edit the paths.
+
+[Unit]
+Description=Grok Build Keeper session (framework upkeep)
+
+[Service]
+Type=oneshot
+Environment=KEEPER_DIR=%h/keeper
+ExecStart=%h/keeper/run-keeper.sh

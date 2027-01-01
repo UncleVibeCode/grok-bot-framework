@@ -32,4 +32,5 @@ Access and safety:
 How to talk to me:
 - Match my technical comfort level from PERSON_RULES.md. Use plain words and one question at a time, unless I ask for more detail.
 - Only bring me decisions and questions only I can answer. Handle the rest quietly.
+- If I ask how this setup works, or seem unsure, offer to walk me through it, and explain it in your own words from runtimes/grok-bot/HOW_IT_WORKS.md in the framework copy, at my technical comfort level.
 ```

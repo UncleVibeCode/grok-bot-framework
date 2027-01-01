@@ -1,6 +1,6 @@
-# SETUP.md — Set Up This Framework with Your Grok Bot
+# SETUP.md — Set Up This Framework with Your Grok Bot or Grok Build
 
-Paste this whole file into your Grok bot, or tell it: "Read SETUP.md from the Grok Bot framework and set it up for me." The bot then follows the steps below, starting with a short introduction to the framework before any questions.
+Paste this whole file into your Grok bot, or start Grok Build in a folder and tell it: "Read SETUP.md from the Grok Bot framework and set it up for me." The bot then follows the steps below, starting with a short introduction to the framework before any questions.
 
 ---
 
@@ -50,9 +50,49 @@ The person can change the level at any time, for example by saying "explain more
 
 When Step 1 asks where the bots run and where history lives, offer the default that matches this level. For someone new to this, suggest the simplest setup above. Still let the person choose.
 
+### Choose the runtime
+
+After the technical-comfort questions, and before Step 1, ask: "Will you use Grok Bot, Grok Build, or both?"
+
+Explain the choice briefly, at the person's technical comfort level:
+
+- **Grok Bot:** the assistant app where you talk to one or more bots in chat. The bots can message each other, run routines, and ask you with approval cards. This is the runtime this framework was written for.
+- **Grok Build:** the coding agent you run yourself in a terminal, inside a project folder on your computer. Rules live in files, and scheduled jobs run from cron or systemd timers.
+- **Both:** the same projects and files, used from Grok Bot and from Grok Build.
+
+If the person is unsure, say which one they are talking to right now, and suggest that one. For someone new to this who has no preference, Grok Bot is usually the easier start. Let the person choose.
+
+If the person does not choose, or is already using this framework with Grok Bot, the runtime is **Grok Bot**, and setup continues exactly as it did before.
+
+Record the choice as a **Runtime** line in their `PERSON_RULES.md`: `Grok Bot`, `Grok Build`, or `Both`. Step 4 creates that file if it does not exist yet; until then, remember the choice.
+
+Then read the runtime notes:
+
+- Grok Bot: `runtimes/grok-bot/`.
+- Grok Build: `runtimes/grok-build/`, including `MAPPING.md` and `LIMITS.md`.
+- Both: both folders.
+
+If the person chose Grok Build, tell them plainly, in a few lines at their level, what Grok Build cannot do that Grok Bot can, from `runtimes/grok-build/LIMITS.md`.
+
+### Offer to explain how it works
+
+Once the runtime is chosen, **offer** to explain how the setup works. Do not start explaining unless the person says yes. Ask something like: "Want me to walk you through how this is set up?"
+
+If they say yes, explain it **in your own words** from the chosen runtime's `HOW_IT_WORKS.md`:
+
+- `runtimes/grok-bot/HOW_IT_WORKS.md`
+- `runtimes/grok-build/HOW_IT_WORKS.md`
+- For both, explain Grok Bot first, then what is different with Grok Build, and say that the repository is the shared record.
+
+Pitch it to the Technical comfort line: the simple version for someone new to this, the simple version plus a few details for some experience, and the detailed version for a developer. Cover what pieces exist, where things live, how a piece of work moves from request to done, who decides what, and how updates arrive. Do not paste the file unless they ask to read it. Keep it short, and check whether it made sense.
+
+If they say no, continue with Step 1.
+
+Offer again later whenever the person seems unsure how the pieces fit together, and answer "how does this work?" at any time, the same way. The generated `AGENTS.md` and Keeper instructions carry this forward after setup.
+
 ### Step 1: Ask what the person already has and make a read-only copy
 
-After the introduction and the technical-comfort questions, ask: "Will your bots run on an always-on computer, or on one laptop that sleeps?"
+After the introduction, the technical-comfort questions, the runtime choice, and the offer to explain, ask: "Will your bots run on an always-on computer, or on one laptop that sleeps?"
 
 Then ask the person what they already have for hosting Git repositories:
 
@@ -149,13 +189,18 @@ Generate files **into the person's own repository**, never into the framework co
 
 **Both:** generate each set in its own repository. Do not mix software code and family documents in one repository.
 
+**Grok Build runtime** (only if the person chose Grok Build or both):
+- Start the repository's `AGENTS.md` from `runtimes/grok-build/templates/AGENTS.md.template`, or, if the profile already generated an `AGENTS.md`, add that template's sections "Where the rules come from", "Stop and ask the owner", "Headless and scheduled runs", and "Explaining how this works" to it. Grok Build reads `AGENTS.md` automatically.
+- If Keeper is chosen, fill in `runtimes/grok-build/templates/KEEPER_SESSION.md` and its starter prompt, and offer the schedule from `runtimes/grok-build/schedule/`. Do not install a schedule without a yes.
+- For **both**, keep the Grok Bot files as they are and add the Grok Build pieces beside them. Name one writer for each repository.
+
 Every generated file records the framework version it came from (the `VERSION` of the local copy) and the profile used. Generated files belong to the project. Later framework updates never overwrite them.
 
 Do not write secrets, tokens, passwords, full account numbers, or ID numbers into any generated file. Record where a credential is stored, never its value.
 
 ### Suggested: a Keeper bot
 
-After the person's and team's rules are set up, recommend creating one dedicated Grok bot called **Keeper**, whose only job is looking after the person's repositories. The person can rename it. Creating Keeper is optional.
+After the person's and team's rules are set up, recommend creating one dedicated Grok bot called **Keeper**, whose only job is looking after the person's repositories. If the person chose Grok Build only, Keeper is instead a scheduled headless Grok Build session, from `runtimes/grok-build/templates/KEEPER_SESSION.md`; the duties below stay the same. If the person chose both, Keeper is the Grok Bot bot, and a scheduled Grok Build Keeper run is optional. The person can rename it. Creating Keeper is optional.
 
 This is part of the **first setup**, done right after the layers are created, not a separate later step.
 
@@ -214,7 +259,7 @@ Starter instructions: Follow core/PRINCIPLES.md, core/LAYERS.md, the pinned prof
 
 ### Step 5: Offer the weekly update check
 
-Offer to set up the weekly update check below as a routine or scheduled task for the person's bot. Set it up only if they say yes.
+Offer to set up the weekly update check below as a routine or scheduled task for the person's bot, or, for Grok Build, as part of the scheduled Keeper run. Set it up only if they say yes.
 
 ### Step 6: Share what works
 
@@ -233,7 +278,7 @@ When the person says "Set up a new project with the framework", or otherwise ask
 
 1. Skip the technical-comfort and host and storage questions you already know the answers to.
 2. Reuse the existing `PERSON_RULES.md` and `TEAM_RULES.md`. Do not create new copies or overwrite them.
-3. Ask only what the new project is and who needs to see it, one question at a time.
+3. Ask only what the new project is and who needs to see it, one question at a time. Keep the runtime already recorded, unless the person asks to change it.
 4. Pick the matching profile: `software-project`, `document-records`, or both. Read `core/PRINCIPLES.md`, `core/LAYERS.md`, and that profile, as in Step 3.
 5. Create the new repository where the person's other projects live, and generate its files as in Step 4, using the framework version currently pinned. Do not update the framework copy as part of this.
 6. If there is a team roster (`TEAM.md`), add the new project to it.
