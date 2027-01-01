@@ -42,6 +42,10 @@ If something else prevents committing, such as a denied permission or another se
 
 **Parallel work.** Each parallel session works on its own branch and writes that branch's `HANDOFF.md`. Do not overwrite another session's handoff. When branches come together, the writer keeps every unresolved item from both.
 
+## Headless runs and shell commands
+
+In Grok Build 2.0.31, a headless run is cancelled when a shell command needs approval. Some constructs, such as loops, can need approval even when shell commands are otherwise allowed. Headless sessions should use simple commands and the Read and Grep tools. If a run is cancelled, the next start gate will see any uncommitted work and flag it.
+
 ## Suggesting the close gate
 
 If the person seems to be wrapping up without closing, for example by saying they are done for today, goodbye, or that they will continue later, suggest it once in plain words: "Want me to close out this session first, so everything is saved for next time?" In Grok Build mode, remind them that the next session depends on it.

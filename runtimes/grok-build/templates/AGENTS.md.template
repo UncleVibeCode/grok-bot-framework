@@ -60,7 +60,7 @@ Write the owner's yes, and what it covered, into `PROJECT_STATUS.md`, the sessio
 
 ## Headless and scheduled runs
 
-If this session is a headless run (`grok -p`), nobody can answer a question. Do not wait. Write the question to `HANDOFF.md` and to the run's report, run the close gate, leave the work in a safe state, and stop. Never work around a denied action.
+If this session is a headless run (`grok -p`), nobody can answer a question. Do not wait. Write the question to `HANDOFF.md` and to the run's report, run the close gate, leave the work in a safe state, and stop. Never work around a denied action. Use simple shell commands and the Read and Grep tools. Avoid loops, command substitution, and inline scripts: in Grok Build 2.0.31 a command that needs approval cancels the whole headless run.
 
 ## Saving changes
 
