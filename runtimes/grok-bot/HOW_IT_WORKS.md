@@ -1,6 +1,6 @@
 # How it works with Grok Bot
 
-**Runtime:** Grok Bot · **Framework version:** 1.4.0 (draft)
+**Runtime:** Grok Bot · **Framework version:** 1.4.0
 
 This file is for the assistant, not a handout. When the person asks how this works, or accepts your offer to explain, explain it **in your own words**, pitched to their technical comfort level in `PERSON_RULES.md`. Do not paste this file at them unless they ask to read it. Offer the explanation; do not lecture. Offer again later if they seem unsure, and answer "how does this work?" whenever they ask.
 

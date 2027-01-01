@@ -1,6 +1,6 @@
 # Grok Build mapping
 
-**Runtime:** Grok Build · **Framework version:** 1.4.0 (draft)
+**Runtime:** Grok Build · **Framework version:** 1.4.0
 
 How each framework concept works when you run Grok Build directly. Links go to the Grok Build documentation. Anything marked **unverified** was not confirmed in those docs; check it on your own version with `grok --version` and `grok --help`.
 

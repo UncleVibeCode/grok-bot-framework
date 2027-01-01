@@ -1,6 +1,6 @@
 # What Grok Build cannot do that Grok Bot can
 
-**Runtime:** Grok Build · **Framework version:** 1.4.0 (draft)
+**Runtime:** Grok Build · **Framework version:** 1.4.0
 
 Say this plainly to the person during setup if they choose Grok Build, at their technical comfort level. Do not oversell.
 

@@ -1,6 +1,6 @@
 # Keeper for Grok Build — scheduled session template
 
-**Runtime:** Grok Build · **Framework version:** 1.4.0 (draft)
+**Runtime:** Grok Build · **Framework version:** 1.4.0
 
 Keeper is not a standing bot in Grok Build. It is a headless Grok Build session that a schedule starts, usually once a week, plus whenever you ask for a Keeper run. Fill in the placeholders, save the filled-in instructions as `keeper/KEEPER.md` in the person's team repository or records repository (never in the framework copy), and point the schedule at it. See [../schedule/](../schedule/).
 

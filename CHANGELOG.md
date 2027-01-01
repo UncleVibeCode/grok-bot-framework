@@ -4,7 +4,7 @@ All notable changes to this framework. Versions follow semantic versioning, and 
 
 Projects record the framework version their files came from. To pick up a later release, read the entries between your version and the new one, and decide which changes to adopt. Framework updates never overwrite a project's own files.
 
-## 1.4.0 — draft, not released
+## 1.4.0 — 2027-01-01
 
 ### What's new
 

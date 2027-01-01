@@ -1,6 +1,6 @@
 # Session gates
 
-**Framework version:** 1.4.0 (draft)
+**Framework version:** 1.4.0
 
 The start gate and the close gate apply to both runtimes and to every profile. They are **required in Grok Build mode**, including when a project uses both runtimes and the session is in Grok Build. In Grok Bot mode they are **recommended practice**: they match the existing session briefs, status documents, and handoffs, and they do not replace those. Existing Grok Bot setups do not have to change anything.
 
