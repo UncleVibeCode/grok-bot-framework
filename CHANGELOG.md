@@ -17,11 +17,15 @@ Projects record the framework version their files came from. To pick up a later 
 - Added schedule examples for the Grok Build Keeper: a wrapper script that checks the JSON result, a cron entry, and a systemd user service and timer.
 - Added an optional Runtime section to the `PERSON_RULES.md` template, and an explanation line to the Keeper bot template.
 - Mentioned the runtime choice in `README.md`.
+- Added `core/SESSION_GATES.md`, shared by both runtimes. "Start a session." reads the previous handoff and status files and flags unsaved leftovers. "Close out this session." confirms deliverables, runs checks, commits work to a branch, updates a committed `HANDOFF.md`, and reports whether it is safe to close. The gates are required in Grok Build and recommended in Grok Bot.
+- Added `core/templates/HANDOFF.md.template`. Setup now creates `HANDOFF.md` for Grok Build, offers it for Grok Bot, tells the person the two phrases, and offers to explain them.
+- Added the session gates to both runtime descriptions, the `AGENTS.md` templates, the document rules template, and both Keeper templates. The scheduled headless Keeper runs the close gate at the end of every run and writes its questions to `HANDOFF.md` and its report. `run-keeper.sh` checks afterwards that the work is committed.
 
 ### Upgrading
 
 - Existing Grok Bot setups need no changes. Grok Bot stays the default runtime, and no existing file is rewritten.
 - To adopt it, move the local framework copy to this tagged release after reading these notes, as usual. Your projects pick up the new `runtimes/` folder only if they choose to.
+- Existing Grok Bot setups keep their current session starts and handoffs. To adopt the session gates, add `core/templates/HANDOFF.md.template` to a project as `HANDOFF.md` and point its assistant instructions at `core/SESSION_GATES.md`.
 - Existing `PERSON_RULES.md` files do not need a Runtime line. Without one, the runtime is Grok Bot.
 - People who want Grok Build can say so during setup, or later, and generate the Grok Build files beside their existing ones.
 

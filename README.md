@@ -44,6 +44,8 @@ Did a tweak work well for you? Found a problem or have a question? Anyone can su
 |------|------------|
 | `core/PRINCIPLES.md` | The shared principles every setup uses. Kept small. |
 | `core/LAYERS.md` | How rules apply in layers, from the framework down to a single instruction. |
+| `core/SESSION_GATES.md` | The start and close gates for a session. Required in Grok Build; recommended in Grok Bot. |
+| `core/templates/HANDOFF.md.template` | The current handoff each project commits between sessions. |
 | `core/templates/PERSON_RULES.md.template` | Optional file for one person's own rules, including their technical comfort. |
 | `core/templates/TEAM_RULES.md.template` | Optional file for a team's own rules. |
 | `core/templates/KEEPER_BOT.md` | Template for creating the optional Keeper bot. |

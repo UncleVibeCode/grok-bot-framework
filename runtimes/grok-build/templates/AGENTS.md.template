@@ -6,7 +6,7 @@ Grok Build reads this file automatically at the start of every session in this r
 
 ## Where the rules come from
 
-1. The framework core and profile, in the local read-only framework copy at [path to local framework copy]. Read `core/PRINCIPLES.md` and `core/LAYERS.md` there. Never edit that copy.
+1. The framework core and profile, in the local read-only framework copy at [path to local framework copy]. Read `core/PRINCIPLES.md`, `core/LAYERS.md`, and `core/SESSION_GATES.md` there. Never edit that copy.
 2. The Grok Build runtime notes: `runtimes/grok-build/` in that copy, including `HOW_IT_WORKS.md` and `LIMITS.md`.
 3. The person's rules: [path to PERSON_RULES.md].
 4. The team's rules: [path to TEAM_RULES.md, or "none"].
@@ -17,16 +17,33 @@ The more specific layer wins. No layer may loosen a safety rule about secrets, h
 
 ## Start of every session
 
-1. Read the latest `PROJECT_STATUS.md` (software) or `CHANGELOG.md` (documents).
+Run the start gate from `core/SESSION_GATES.md` automatically on the owner's first message, and again whenever the owner says "Start a session."
+
+1. Read the latest `HANDOFF.md`, including a newer one on a work branch, and `PROJECT_STATUS.md` (software) or `CHANGELOG.md` (documents).
 2. Read this file and the layers above.
-3. Check [handoffs folder or open issues] for work or questions left by an earlier session or by the scheduled Keeper run.
-4. Confirm the session goal with the owner before making changes, unless the owner already stated it.
+3. Check [open issues or extra handoff files named by the project] for work or questions left by an earlier session or by the scheduled Keeper run.
+4. Tell the owner where things stand and what is next. Check `git status` and flag uncommitted leftovers or a dirty tree from a session that did not close properly. Do not discard or overwrite them.
+5. Confirm the session goal with the owner before making changes, unless the owner already stated it.
+
+## Session gates
+
+The session gates in `core/SESSION_GATES.md` are required in this project. Grok Build sessions cannot message each other, so the committed `HANDOFF.md` is the only memory the next session can rely on. Always commit and close properly, even when the work is unfinished.
+
+When the owner says "Close out this session.":
+
+1. Confirm the deliverables are done, or list what is not.
+2. Run the project's checks: [test and lint commands | document-records integrity check, as described in core/SESSION_GATES.md | other checks].
+3. Commit all work to a work branch, following the framework's branch, merge, single-writer, and approval rules. Never merge without the owner's approval, and never force-push. Never commit secrets.
+4. Update `HANDOFF.md` with what got done, what's next, open questions and decisions needed, and which role or session picks it up. Commit it to the same branch.
+5. Report that it is safe to close, naming the branch, or say plainly what is blocking.
+
+If the owner seems to be wrapping up without running the close gate, suggest it: "Want me to close out this session first, so everything is saved for next time?"
 
 ## Roles
 
 - This session's role is [Design | Build | review | Keeper | one session does every role]. If the owner does not say, ask.
 - Follow the role ownership in the software profile: Design does not write application code, and Build does not invent design decisions. If something in scope is unspecified, stop and write the question down.
-- Sessions do not message each other. Leave handoffs in [PROJECT_STATUS.md, a session brief, or handoffs/], committed, so the next session finds them.
+- Sessions do not message each other. Leave handoffs in the committed `HANDOFF.md`, pointing to `PROJECT_STATUS.md` or a session brief for details, so the next session finds them.
 
 ## Stop and ask the owner
 
@@ -43,7 +60,7 @@ Write the owner's yes, and what it covered, into `PROJECT_STATUS.md`, the sessio
 
 ## Headless and scheduled runs
 
-If this session is a headless run (`grok -p`), nobody can answer a question. Do not wait. Write the question to [handoffs/questions.md or an issue], leave the work in a safe state, and stop. Never work around a denied action.
+If this session is a headless run (`grok -p`), nobody can answer a question. Do not wait. Write the question to `HANDOFF.md` and to the run's report, run the close gate, leave the work in a safe state, and stop. Never work around a denied action.
 
 ## Saving changes
 
@@ -53,7 +70,7 @@ If this session is a headless run (`grok -p`), nobody can answer a question. Do 
 
 ## Explaining how this works
 
-If the owner asks "how does this work?", or seems unsure how the pieces fit together, explain it in your own words from `runtimes/grok-build/HOW_IT_WORKS.md` in the framework copy. Match the Technical comfort line in `PERSON_RULES.md`: the simple version for someone new to this, more detail for some experience, and the detailed version for a developer. Do not paste the file unless asked. If the owner seems unsure, offer: "Want me to walk you through how this is set up?"
+If the owner asks "how does this work?", or seems unsure how the pieces fit together, explain it in your own words from `runtimes/grok-build/HOW_IT_WORKS.md` in the framework copy. Match the Technical comfort line in `PERSON_RULES.md`: the simple version for someone new to this, more detail for some experience, and the detailed version for a developer. Do not paste the file unless asked. If the owner seems unsure, offer: "Want me to walk you through how this is set up?" If the owner seems unsure about starting or closing a session, offer to explain the two gates in your own words.
 
 ## Project notes
 

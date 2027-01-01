@@ -52,6 +52,12 @@ The following process rules apply unless this project explicitly overrides them.
 - **Orchestrator** sequences work and decides timing questions, and presents software-team checkpoints to the owner. It escalates to the process owner when stuck or when the work is outside this software team.
 - **The canonical forge** is the durable handoff medium. Bots also message each other so the owner is not the messenger.
 
+### Recommended session gates
+See `core/SESSION_GATES.md` in the framework copy. In Grok Bot these gates are recommended; in Grok Build, or for any Grok Build session on a project that uses both runtimes, they are required.
+- "Start a session." reads `HANDOFF.md` and `PROJECT_STATUS.md`, reports where things stand and what is next, and flags uncommitted leftovers.
+- "Close out this session." confirms deliverables or lists what is unfinished, runs the project's checks ([test and lint commands]), commits the work to a branch through the designated writer, updates and commits `HANDOFF.md`, and reports whether it is safe to close or what is blocking. Existing merge and approval rules still apply.
+- If the owner seems to be wrapping up without closing, suggest the close gate.
+
 ### Session start
 1. Read the latest `PROJECT_STATUS.md`.
 2. Read this `AGENTS.md`, and the team repo when the question is “who does this.”

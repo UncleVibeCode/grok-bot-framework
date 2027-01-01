@@ -18,6 +18,8 @@ The assistant reads the project's instruction file, called `AGENTS.md`, every ti
 
 When you ask for something, the assistant reads the project notes and the rules, does the work or prepares a draft, and stops to ask you when a decision is yours. When it's done, the change is saved and the notes are updated. Because sessions don't message each other the way bots do, one session leaves its notes in the project files, or in an issue or pull request, for the next session to pick up.
 
+Each new session starts by reading the note the last session saved, called `HANDOFF.md`, and tells you where things stand and whether anything was left unsaved. You can also ask for this by saying "Start a session." Before you leave, say "Close out this session." The assistant checks the work, saves it, and updates that note. This is required: if you just exit, the next session won't know what happened. If you seem to be wrapping up, the assistant will suggest closing properly.
+
 You decide the goals, approve big or risky changes, and say yes before anything is shared or updated. You also choose how much the assistant may do without asking, through its permission settings.
 
 Some jobs can run on a schedule, like a weekly check for framework updates. That scheduled helper is called Keeper. It runs only while your computer is on, and it can't ask you questions while it runs, so it writes down anything that needs you and stops.
@@ -43,18 +45,26 @@ Updates to this framework don't happen by themselves. Keeper checks once a week.
 - **Rule layers:** the framework core and profile, `PERSON_RULES.md`, `TEAM_RULES.md`, the project's `FRAMEWORK_OVERRIDES.md`, then a single instruction from you for the current task.
 - **Project status:** `PROJECT_STATUS.md` for software, `CHANGELOG.md` for documents. These files replace bot memory. Grok Build also has its own cross-session memory, but it is not the record; anything that must last goes into the repository.
 - **Skills** in `.grok/skills/`, and project settings in `.grok/config.toml`.
-- **Handoffs and questions** in files (a session brief, or a `handoffs/` folder), or in issues and pull request comments on your forge.
+- **Handoffs and questions** in the committed `HANDOFF.md` at the root of each project, with details in session briefs, extra handoff files, issues, or pull request comments on your forge.
 
 **How work moves from request to done**
 
 1. You start Grok Build in the project folder and ask for something.
-2. The session reads `AGENTS.md`, `PROJECT_STATUS.md`, and the rule layers.
+2. The session runs the start gate: it reads `AGENTS.md`, `HANDOFF.md`, `PROJECT_STATUS.md`, and the rule layers, and reports any unsaved leftovers.
 3. If it is a Design session, it writes decisions into `PROJECT_STATUS.md` or a session brief, asks you about anything unspecified, and checks the ready-for-build gate.
 4. The handoff to Build is the committed brief. You start a Build session, or the same session switches role only if you chose a single-session setup, and Build implements on a branch and opens a pull request.
 5. A separate review, by a Design session or by you, checks the pull request.
 6. The writer (Keeper, or the role named as writer) merges when the review passes and checks are green, unless the change is risky. Status and changelog are updated.
 
 For documents, significant changes go to a draft first and wait for your approval.
+
+**Starting and closing a session**
+
+The [session gates](../../core/SESSION_GATES.md) are required.
+
+- **Start gate:** triggered automatically on the first message of a session, because `AGENTS.md` requires it, or whenever you say "Start a session." It reads the latest `HANDOFF.md`, including one on a work branch, and the status files. It says where things stand and flags uncommitted leftovers.
+- **Close gate:** triggered when you say "Close out this session." The assistant suggests it if you seem to be wrapping up. Exiting Grok Build does not run it by itself. The assistant confirms deliverables, runs checks, commits everything to a work branch, updates and commits `HANDOFF.md`, and says whether it is safe to close or what is blocking.
+- **Scheduled runs:** Keeper runs the start gate at the beginning and the close gate at the end of every run, without being asked, and puts its questions in `HANDOFF.md` and its report.
 
 **Who decides what**
 

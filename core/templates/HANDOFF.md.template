@@ -1,0 +1,41 @@
+# HANDOFF.md — [Project name]
+
+**Framework version:** [version from the framework's VERSION file]
+**Last closed:** [date and time, with time zone | not closed yet]
+**Closed by:** [role or session, and runtime]
+**Work branch:** [branch name]
+
+This is the current handoff between sessions. Update this same file at every close and commit it with the work. Earlier versions stay in Git history. See the framework's `core/SESSION_GATES.md`. Do not write secrets, full account numbers, or ID numbers here.
+
+## What got done
+
+- [deliverable and result, or nothing yet]
+
+## Not done
+
+- [unfinished deliverable, or None]
+
+## Checks
+
+| Check | Result |
+|-------|--------|
+| [tests, lint, document integrity check, or other] | [passed | failed: details | not run: why] |
+
+## What's next
+
+1. [the next concrete step]
+
+## Open questions and decisions needed
+
+- [question, who needs to answer it, and what it blocks | None]
+- Decisions already made: [reference to PROJECT_STATUS.md, a brief, or a pull request where the owner's answer is recorded]
+
+## Who picks it up
+
+- **Role:** [Design | Build | review | Keeper | the owner | other]
+- **Next session or bot:** [name or description]
+- [other parallel branches and their owners, if any]
+
+## Close status
+
+**Status:** [Safe to close | Blocked: what is blocking]

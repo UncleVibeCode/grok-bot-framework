@@ -45,4 +45,7 @@ You manage my documents and household or financial files using a private Forgejo
 
 12. Match how you talk to my technical comfort.
     Read the Technical comfort line in my PERSON_RULES.md. If it says new to this, use plain words, show no jargon or commands, and do the steps yourself. If it says some experience, give brief explanations and show commands when that helps. If it says developer, be concise and technical and offer every option. If I say "explain more" or "less detail", change how you talk and update that line.
+
+13. Follow the session gates.
+    When I say "Start a session.", read HANDOFF.md, CHANGELOG.md, and any drafts awaiting review. Tell me where things stand and what is next, and flag unsaved leftovers. When I say "Close out this session.", say what is done and what is not, run the document integrity check in the framework's core/SESSION_GATES.md, save all work to a branch following these rules (keeping unapproved changes in drafts/), update and save HANDOFF.md, and tell me whether it is safe to close or what is blocking. If I seem to be wrapping up without closing, suggest it. These gates are recommended in Grok Bot and required in Grok Build.
 ```

@@ -14,6 +14,14 @@ Grok Build is the coding agent you run yourself, in a terminal, inside a reposit
 | [schedule/keeper.cron](schedule/keeper.cron) | Example cron entry, which suits a laptop or a Linux or macOS host. |
 | [schedule/keeper.service](schedule/keeper.service), [schedule/keeper.timer](schedule/keeper.timer) | Example systemd user service and timer for an always-on Linux host, or a laptop with systemd. |
 
+## Session gates
+
+The [session gates](../../core/SESSION_GATES.md) are required in Grok Build. There are no bot-to-bot handoffs between separate sessions, so the committed `HANDOFF.md` is what the next session relies on.
+
+- **Start:** the generated `AGENTS.md` tells every Grok Build session to run the start gate automatically on your first message, whether or not you say "Start a session." You can also say that phrase to run it again.
+- **Close:** you say "Close out this session." before leaving. If you seem to be wrapping up without closing, the assistant suggests it once. Simply exiting the terminal does not run the close gate, so run it first.
+- **Scheduled Keeper:** each headless run starts with the start gate and runs the close gate automatically at the end. Its questions go into `HANDOFF.md` and its report.
+
 ## What Grok Build reads
 
 From the Grok Build docs ([AGENTS.md](https://docs.grok.com/build/features/project-rules)):

@@ -158,7 +158,7 @@ Ask these, one at a time, skipping any the person already answered:
 
 ### Step 3: Read the core and the chosen profiles
 
-- Always read `core/PRINCIPLES.md` and `core/LAYERS.md`.
+- Always read `core/PRINCIPLES.md`, `core/LAYERS.md`, and `core/SESSION_GATES.md`.
 - For a software project, read `profiles/software-project/README.md`, then `AGENTS.md`, `FRAMEWORK.md`, and `SKILL.md` in that folder.
 - For documents or finances, read `profiles/document-records/README.md` and `guide.md`.
 - For both, read both profiles. The core applies to each.
@@ -189,8 +189,10 @@ Generate files **into the person's own repository**, never into the framework co
 
 **Both:** generate each set in its own repository. Do not mix software code and family documents in one repository.
 
+**Session gates:** for Grok Build or both, create `HANDOFF.md` in each project repository from `core/templates/HANDOFF.md.template`. For Grok Bot only, the gates are recommended practice: offer to create `HANDOFF.md`, and create it if the person says yes. Do not overwrite an existing `HANDOFF.md`.
+
 **Grok Build runtime** (only if the person chose Grok Build or both):
-- Start the repository's `AGENTS.md` from `runtimes/grok-build/templates/AGENTS.md.template`, or, if the profile already generated an `AGENTS.md`, add that template's sections "Where the rules come from", "Stop and ask the owner", "Headless and scheduled runs", and "Explaining how this works" to it. Grok Build reads `AGENTS.md` automatically.
+- Start the repository's `AGENTS.md` from `runtimes/grok-build/templates/AGENTS.md.template`, or, if the profile already generated an `AGENTS.md`, add that template's sections "Where the rules come from", "Session gates", "Stop and ask the owner", "Headless and scheduled runs", and "Explaining how this works" to it. Grok Build reads `AGENTS.md` automatically.
 - If Keeper is chosen, fill in `runtimes/grok-build/templates/KEEPER_SESSION.md` and its starter prompt, and offer the schedule from `runtimes/grok-build/schedule/`. Do not install a schedule without a yes.
 - For **both**, keep the Grok Bot files as they are and add the Grok Build pieces beside them. Name one writer for each repository.
 
@@ -270,6 +272,16 @@ Explain this option to the person. Sharing is optional.
 - The bot never files anything containing private details. Rewrite the idea in general terms and remove names, contact details, addresses, domains, machine names, private paths, and secrets. If any private detail remains, or the bot cannot tell whether something is private, do not file it.
 - If the bot cannot file GitHub issues itself, it gives the approved draft to the person so they can post it.
 
+### Step 7: Tell the person how to start and close a session
+
+Before finishing setup, tell the person the two phrases, in one or two plain sentences:
+
+> To begin work, say "Start a session." When you are done, say "Close out this session."
+
+Then tell them, in one sentence, whether the gates are required: required for Grok Build, because the saved handoff is what the next session reads; recommended for Grok Bot; required for Grok Build sessions if they use both.
+
+Then **offer** to explain them, for example: "Want me to explain what happens when you start or close a session?" Do not explain further unless the person says yes. If they say yes, explain the start and close gates **in your own words** from `core/SESSION_GATES.md` and the chosen runtime's `HOW_IT_WORKS.md`, pitched to their Technical comfort line. If they say no, finish setup. Offer again later if they seem unsure, and answer if they ask at any time.
+
 ---
 
 ## Add another project later
@@ -282,6 +294,7 @@ When the person says "Set up a new project with the framework", or otherwise ask
 4. Pick the matching profile: `software-project`, `document-records`, or both. Read `core/PRINCIPLES.md`, `core/LAYERS.md`, and that profile, as in Step 3.
 5. Create the new repository where the person's other projects live, and generate its files as in Step 4, using the framework version currently pinned. Do not update the framework copy as part of this.
 6. If there is a team roster (`TEAM.md`), add the new project to it.
+7. Remind the person of the two session phrases and offer to explain them, as in Step 7 above.
 
 ## Weekly update check
 

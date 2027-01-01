@@ -18,6 +18,8 @@ Your projects and files live in their own folders, separate from this framework.
 
 When you ask for something, the bot reads the project notes, does the work or prepares a draft, and asks you only when a decision is yours to make, like something risky or something that can't be undone. When it's done, the change is saved and the project notes are updated.
 
+You can also say "Start a session." to a bot, and it will tell you where things stand and whether anything was left unsaved. When you're finished, say "Close out this session." The bot checks the work, saves it, and leaves a note for whoever continues. This is recommended in Grok Bot, and works alongside the way your bots already pass work to each other.
+
 You decide the goals, approve big or risky changes, and say yes before anything is shared or updated. The bots handle the routine steps using rules you agreed to up front.
 
 Updates to this framework don't happen by themselves. Once a week your bot checks for a new version. If there is one, it tells you in a few lines what changed and waits for your yes.
@@ -49,6 +51,13 @@ Updates to this framework don't happen by themselves. Once a week your bot check
 6. Status and changelog are updated. Bots hand work to each other directly, so you are not the messenger.
 
 For documents, significant changes go to a draft first and wait for your approval. Small routine changes follow rules you approved up front.
+
+**Starting and closing a session**
+
+The [session gates](../../core/SESSION_GATES.md) are recommended in Grok Bot.
+
+- **Start gate:** triggered when you say "Start a session." in a bot's chat, or when a bot receives a handoff from another bot and chooses to run it. The bot reads `HANDOFF.md` and the status files, summarizes where things stand and what is next, and flags a dirty working tree.
+- **Close gate:** triggered when you say "Close out this session." in chat, or when a bot finishes work before handing it off. It confirms deliverables, runs the project's checks, commits or hands the work to Keeper or Git Bridge for a branch commit, updates and commits `HANDOFF.md`, and reports in chat whether it is safe to close. It does not merge without the approval the existing rules require. Bots still message each other with their usual handoffs.
 
 **Who decides what**
 
