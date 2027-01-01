@@ -59,7 +59,7 @@ The Grok Build runtime is **Preview**. Use the answer to "Have you used Git, Git
 - If a person in that second group still insists on Grok Build, allow it. Keep the scheduled Keeper **off**, and record `Scheduled Keeper: off` in their `PERSON_RULES.md` and generated `AGENTS.md`. Do not install a cron job or systemd timer for them. Tell them that Keeper can still be run by hand.
 - If the person is starting setup from inside Grok Build and is not comfortable with a terminal, still recommend Grok Bot with the same explanation. If they insist on continuing in Grok Build, continue with the scheduled Keeper off.
 
-Explain the choice briefly, at the person's technical comfort level:
+If you did not offer Grok Build, explain Grok Bot only, unless the person asks about Grok Build. If you offered the choice, explain it briefly, at the person's technical comfort level:
 
 - **Grok Bot:** the assistant app where you talk to one or more bots in chat. The bots can message each other, run routines, and ask you with approval cards. This is the runtime this framework was written for.
 - **Grok Build (Preview):** the coding agent you run yourself in a terminal, inside a project folder on your computer. Rules live in files, and scheduled jobs run from cron or systemd timers.

@@ -149,6 +149,9 @@ finish() {
       echo "The timer was not changed. Enable it only if you want Keeper to run on a schedule."
     else
       echo "Self-test FAILED: $reason Do not enable the timer." >&2
+      if [ -s "$SELF_TEST_REPORT" ]; then
+        echo "Self-test report: $SELF_TEST_REPORT" >&2
+      fi
       echo "Logs: $out and $err" >&2
     fi
   fi
